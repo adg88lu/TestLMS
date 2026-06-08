@@ -1,2079 +1,678 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Strandbad Utting am Ammersee – Baden, Sprungturm &amp; Biergarten</title>
-  <meta name="description" content="Freibad mit 10‑Meter‑Sprungturm und Biergarten direkt am Ammersee. Sommerkarte, Öffnungszeiten, Anfahrt – Strandbad Utting in Utting, Bayern.">
-  <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
-  <link rel="apple-touch-icon" href="assets/favicon-180.png">
+  <title>Artificial Intelligence — From Foundations to the Present</title>
+  <meta name="description" content="Comprehensive guide to artificial intelligence: history, neural networks, loss functions, backpropagation, training, architectures, and modern AI systems.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --night: #0c1f2a;
-      --deep: #133546;
-      --sea: #1f5d75;
-      --water: #4ea3bf;
-      --sky: #8fc8d8;
-      --sun: #d49744;
-      --sun-light: #efb86a;
-      --sand: #f3ebda;
-      --paper: #f9f5ec;
-      --white: #ffffff;
-      --text: #18242c;
-      --text-soft: #586672;
-      --line: #e6dfcf;
-      --radius: 4px;
-    }
-
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-      background: var(--paper);
-      color: var(--text);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    img { max-width: 100%; display: block; }
-    a { color: var(--sea); }
-
-    /* ── NAV ── */
-    nav#mainNav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(20px, 4vw, 48px);
-      height: 72px;
-      background: transparent;
-      transition: background 0.4s, box-shadow 0.4s, backdrop-filter 0.4s;
-    }
-    nav#mainNav.scrolled {
-      background: rgba(12, 31, 42, 0.96);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 2px 24px rgba(0,0,0,0.25);
-    }
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .nav-logo img {
-      height: 44px; width: auto;
-      filter: brightness(0) invert(1);
-    }
-    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
-    .nav-logo-text .brand {
-      font-family: 'Playfair Display', serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: 0.01em;
-    }
-    .nav-logo-text .sub {
-      font-size: 11px;
-      color: rgba(255,255,255,0.65);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      list-style: none;
-    }
-    .nav-links a {
-      color: rgba(255,255,255,0.85);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      padding: 9px 16px;
-      border-radius: 3px;
-      transition: color 0.2s, background 0.2s;
-      cursor: pointer;
-    }
-    .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.08); }
-    .nav-links a.active { color: var(--sun-light); }
-    .nav-cta {
-      background: var(--sun);
-      color: var(--white) !important;
-      padding: 9px 20px !important;
-      border-radius: 3px !important;
-    }
-    .nav-cta:hover { background: var(--sun-light) !important; color: var(--night) !important; }
-    .nav-burger {
-      display: none;
-      background: none;
-      border: 0;
-      width: 36px;
-      height: 36px;
-      cursor: pointer;
-      padding: 0;
-    }
-    .nav-burger span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--white);
-      margin: 5px auto;
-      border-radius: 2px;
-      transition: transform 0.25s, opacity 0.25s;
-    }
-
-    /* ── PAGES ── */
-    .page { display: none; }
-    .page.active { display: block; }
-
-    /* ── HERO (home) ── */
-    .hero {
-      position: relative;
-      height: 100vh;
-      min-height: 620px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hero-img {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center 40%;
-    }
-    .hero-overlay {
-      position: absolute; inset: 0;
-      background:
-        linear-gradient(170deg, rgba(12,31,42,0.55) 0%, rgba(12,31,42,0.35) 45%, rgba(12,31,42,0.78) 100%);
-    }
-    .hero-content {
-      position: relative; z-index: 2;
-      text-align: center;
-      color: var(--white);
-      padding: 0 24px;
-      max-width: 920px;
-    }
-    .hero-eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--sun-light);
-      margin-bottom: 22px;
-      opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
-    }
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(44px, 7vw, 92px);
-      font-weight: 900;
-      line-height: 1.0;
-      margin-bottom: 26px;
-      opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
-    }
-    .hero-title em { font-style: italic; color: var(--sky); }
-    .hero-subtitle {
-      font-size: clamp(16px, 1.8vw, 19px);
-      font-weight: 300;
-      color: rgba(255,255,255,0.85);
-      max-width: 580px;
-      margin: 0 auto 44px;
-      line-height: 1.7;
-      opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
-    }
-    .hero-cards {
-      display: flex; gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-      opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
-    }
-    .hero-card {
-      background: rgba(255,255,255,0.10);
-      border: 1px solid rgba(255,255,255,0.22);
-      backdrop-filter: blur(10px);
-      padding: 18px 26px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, transform 0.2s;
-      text-align: center;
-      min-width: 152px;
-    }
-    .hero-card:hover {
-      background: rgba(212,151,68,0.22);
-      border-color: var(--sun);
-      transform: translateY(-3px);
-    }
-    .hero-card-icon { font-size: 26px; margin-bottom: 6px; }
-    .hero-card-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--white);
-    }
-    .hero-scroll {
-      position: absolute;
-      bottom: 38px; left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-      color: rgba(255,255,255,0.55);
-      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
-      animation: bounce 2s infinite;
-    }
-    .hero-scroll::after {
-      content: '';
-      display: block;
-      width: 1px; height: 38px;
-      background: rgba(255,255,255,0.35);
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(6px); }
-    }
-
-    /* ── STATUS / TRUST BAR ── */
-    .status-bar {
-      background: var(--night);
-      color: var(--white);
-      padding: 30px 24px;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0;
-    }
-    .status-item {
-      display: flex; align-items: center; gap: 14px;
-      padding: 6px 36px;
-      border-right: 1px solid rgba(255,255,255,0.1);
-    }
-    .status-item:last-child { border-right: none; }
-    .status-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 36px;
-      font-weight: 900;
-      color: var(--sun-light);
-      line-height: 1;
-    }
-    .status-label {
-      font-size: 13px;
-      color: rgba(255,255,255,0.65);
-      line-height: 1.4;
-    }
-    .status-label strong {
-      display: block;
-      color: var(--white);
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    /* ── SECTION SHARED ── */
-    section {
-      padding: clamp(64px, 9vw, 104px) clamp(24px, 4vw, 48px);
-    }
-    .section-inner { max-width: 1200px; margin: 0 auto; }
-    .section-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--sun);
-      margin-bottom: 12px;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(32px, 4.4vw, 54px);
-      font-weight: 700;
-      color: var(--night);
-      line-height: 1.12;
-      margin-bottom: 20px;
-    }
-    .section-title em { font-style: italic; color: var(--sea); }
-    .section-lead {
-      font-size: 18px;
-      font-weight: 300;
-      color: var(--text-soft);
-      max-width: 640px;
-      line-height: 1.8;
-      margin-bottom: 56px;
-    }
-
-    /* ── HOURS PANEL ── */
-    .hours-section { background: var(--paper); }
-    .hours-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .hours-card {
-      background: var(--white);
-      border-radius: 4px;
-      padding: 28px 28px 30px;
-      border: 1px solid var(--line);
-      box-shadow: 0 4px 18px rgba(12,31,42,0.04);
-      position: relative;
-    }
-    .hours-card .hours-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--sun);
-      margin-bottom: 10px;
-    }
-    .hours-card h4 {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--night);
-      margin-bottom: 14px;
-    }
-    .hours-card .hours-line {
-      display: flex; justify-content: space-between;
-      gap: 16px;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 14px;
-      color: var(--text);
-    }
-    .hours-card .hours-line:last-child { border-bottom: none; }
-    .hours-card .hours-line span:last-child { font-weight: 600; color: var(--sea); }
-    .hours-note {
-      background: linear-gradient(120deg, rgba(212,151,68,0.10) 0%, rgba(212,151,68,0.04) 100%);
-      border-left: 3px solid var(--sun);
-      padding: 18px 22px;
-      border-radius: 3px;
-      font-size: 14px;
-      color: var(--text-soft);
-    }
-    .hours-note strong { color: var(--text); }
-
-    /* ── ABOUT ── */
-    .about-section { background: var(--paper); }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(40px, 6vw, 80px);
-      align-items: center;
-    }
-    .about-img { position: relative; }
-    .about-img img {
-      width: 100%; height: 520px;
-      object-fit: cover;
-      border-radius: 4px;
-    }
-    .about-img-badge {
-      position: absolute;
-      bottom: -22px; right: -22px;
-      background: var(--night);
-      color: var(--white);
-      padding: 22px 28px;
-      border-radius: 4px;
-      text-align: center;
-      box-shadow: 0 8px 30px rgba(12,31,42,0.25);
-    }
-    .about-img-badge .year {
-      font-family: 'Playfair Display', serif;
-      font-size: 42px;
-      font-weight: 900;
-      color: var(--sun-light);
-      line-height: 1;
-    }
-    .about-img-badge .year-label {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: rgba(255,255,255,0.65);
-      text-transform: uppercase;
-      margin-top: 6px;
-    }
-    .about-text p {
-      font-size: 16px;
-      line-height: 1.85;
-      color: var(--text-soft);
-      margin-bottom: 18px;
-    }
-    .about-text p strong { color: var(--text); }
-    .about-features {
-      display: flex; flex-direction: column;
-      gap: 10px;
-      margin-top: 28px;
-    }
-    .about-feature {
-      display: flex; align-items: center; gap: 12px;
-      font-size: 15px;
-      color: var(--text);
-    }
-    .about-feature::before {
-      content: '';
-      width: 22px; height: 2px;
-      background: var(--sun);
-      flex-shrink: 0;
-    }
-
-    /* ── OFFER (3 photo cards) ── */
-    .offer-section { background: var(--night); }
-    .offer-section .section-title { color: var(--white); }
-    .offer-section .section-title em { color: var(--sky); }
-    .offer-section .section-lead { color: rgba(255,255,255,0.6); }
-    .offers-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-    }
-    .offer-card {
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      aspect-ratio: 3/4;
-    }
-    .offer-card img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s ease;
-    }
-    .offer-card:hover img { transform: scale(1.06); }
-    .offer-card-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(12,31,42,0.92) 0%, rgba(12,31,42,0.25) 60%, transparent 100%);
-      display: flex; flex-direction: column;
-      justify-content: flex-end;
-      padding: 32px;
-      transition: background 0.3s;
-    }
-    .offer-card:hover .offer-card-overlay {
-      background: linear-gradient(to top, rgba(12,31,42,0.95) 0%, rgba(12,31,42,0.45) 60%, rgba(12,31,42,0.1) 100%);
-    }
-    .offer-card-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--sun-light);
-      margin-bottom: 8px;
-    }
-    .offer-card-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 8px;
-      line-height: 1.2;
-    }
-    .offer-card-desc {
-      font-size: 13px;
-      color: rgba(255,255,255,0.7);
-      line-height: 1.6;
-      margin-bottom: 16px;
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s;
-    }
-    .offer-card:hover .offer-card-desc { max-height: 100px; }
-    .offer-card-cta {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--sun-light);
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.3s, transform 0.3s;
-    }
-    .offer-card:hover .offer-card-cta { opacity: 1; transform: none; }
-    .offer-card-cta::after { content: '→'; }
-
-    /* ── BUTTONS ── */
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 24px;
-      border-radius: 3px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s;
-    }
-    .btn-primary { background: var(--sun); color: var(--white); }
-    .btn-primary:hover { background: #b9802c; }
-    .btn-outline {
-      background: transparent;
-      color: var(--night);
-      border: 1.5px solid var(--night);
-    }
-    .btn-outline:hover { background: var(--night); color: var(--white); }
-    .btn-white { background: var(--white); color: var(--night); font-weight: 700; }
-    .btn-white:hover { background: var(--sand); }
-    .btn-ghost {
-      background: transparent;
-      color: var(--white);
-      border: 1.5px solid rgba(255,255,255,0.4);
-    }
-    .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
-    .btn-full { width: 100%; justify-content: center; }
-
-    /* ── BAND STORY (history teaser) ── */
-    .band-section {
-      background: var(--deep);
-      color: rgba(255,255,255,0.85);
-    }
-    .band-section .section-title { color: var(--white); }
-    .band-section .section-title em { color: var(--sky); }
-    .band-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: clamp(40px, 6vw, 80px);
-      align-items: center;
-    }
-    .band-grid img {
-      width: 100%;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      border-radius: 4px;
-    }
-    .band-section p {
-      font-size: 16px; line-height: 1.85;
-      color: rgba(255,255,255,0.72);
-      margin-bottom: 20px;
-    }
-
-    /* ── PAGE HEROES ── */
-    .page-hero {
-      height: 380px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-      padding: 56px clamp(24px, 4vw, 48px);
-    }
-    .page-hero img {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-    }
-    .page-hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(12,31,42,0.9) 0%, rgba(12,31,42,0.45) 60%, rgba(12,31,42,0.2) 100%);
-    }
-    .page-hero-content {
-      position: relative; z-index: 1;
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .page-hero-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--sun-light);
-      margin-bottom: 10px;
-    }
-    .page-hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(36px, 5vw, 64px);
-      font-weight: 900;
-      color: var(--white);
-      line-height: 1.05;
-    }
-    .page-hero-title em { font-style: italic; color: var(--water); }
-
-    /* ── TABS ── */
-    .tabs-nav {
-      background: var(--night);
-      position: sticky;
-      top: 72px;
-      z-index: 50;
-      box-shadow: 0 4px 20px rgba(12,31,42,0.25);
-    }
-    .tabs-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 clamp(20px, 4vw, 48px);
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .tabs-inner::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      background: none;
-      border: none;
-      padding: 22px 32px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: rgba(255,255,255,0.5);
-      cursor: pointer;
-      position: relative;
-      transition: color 0.2s, background 0.2s;
-      white-space: nowrap;
-    }
-    .tab-btn::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--sun);
-      transform: scaleX(0);
-      transition: transform 0.25s;
-    }
-    .tab-btn:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.05); }
-    .tab-btn.active { color: var(--white); background: rgba(255,255,255,0.08); }
-    .tab-btn.active::after { transform: scaleX(1); }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-
-    /* ── MENU CARDS (Sommerkarte) ── */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 32px;
-      margin-top: 24px;
-    }
-    .menu-card {
-      background: var(--white);
-      border-radius: 4px;
-      padding: 36px 32px 32px;
-      box-shadow: 0 2px 18px rgba(12,31,42,0.06);
-      border: 1px solid var(--line);
-    }
-    .menu-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--night);
-      margin-bottom: 6px;
-    }
-    .menu-card .menu-sub {
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--sun);
-      font-weight: 700;
-      margin-bottom: 22px;
-    }
-    .menu-list { list-style: none; }
-    .menu-list li {
-      display: flex;
-      gap: 14px;
-      align-items: baseline;
-      padding: 12px 0;
-      border-bottom: 1px dashed rgba(12,31,42,0.10);
-    }
-    .menu-list li:last-child { border-bottom: none; }
-    .menu-list li .name {
-      flex: 1;
-      font-size: 15px;
-      color: var(--text);
-      font-weight: 500;
-      line-height: 1.4;
-    }
-    .menu-list li .desc {
-      display: block;
-      font-size: 12.5px;
-      color: var(--text-soft);
-      font-weight: 400;
-      margin-top: 2px;
-    }
-    .menu-list li .price {
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--sea);
-      flex-shrink: 0;
-    }
-    .menu-meta {
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      font-size: 12.5px;
-      color: var(--text-soft);
-      line-height: 1.6;
-    }
-    .menu-banner {
-      background: linear-gradient(135deg, var(--sea) 0%, var(--deep) 100%);
-      color: var(--white);
-      padding: 32px 36px;
-      border-radius: 4px;
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-    }
-    .menu-banner-text { flex: 1; min-width: 240px; }
-    .menu-banner-text h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 26px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .menu-banner-text p {
-      font-size: 15px;
-      color: rgba(255,255,255,0.78);
-    }
-
-    /* ── INFO STRIPS / FAQ ── */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 24px;
-      margin-top: 24px;
-    }
-    .info-card {
-      background: var(--white);
-      border-radius: 4px;
-      padding: 26px;
-      border: 1px solid var(--line);
-      box-shadow: 0 1px 8px rgba(12,31,42,0.04);
-    }
-    .info-card h4 {
-      font-family: 'Playfair Display', serif;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--night);
-      margin-bottom: 8px;
-    }
-    .info-card p {
-      font-size: 14px;
-      color: var(--text-soft);
-      line-height: 1.65;
-    }
-    details.faq {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 18px 24px;
-      margin-bottom: 10px;
-      transition: box-shadow 0.2s;
-    }
-    details.faq[open] { box-shadow: 0 4px 18px rgba(12,31,42,0.06); }
-    details.faq summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--night);
-      list-style: none;
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 12px;
-    }
-    details.faq summary::-webkit-details-marker { display: none; }
-    details.faq summary::after {
-      content: '+';
-      font-size: 20px;
-      color: var(--sun);
-      transition: transform 0.2s;
-    }
-    details.faq[open] summary::after { transform: rotate(45deg); }
-    details.faq p {
-      margin-top: 12px;
-      color: var(--text-soft);
-      font-size: 14.5px;
-      line-height: 1.7;
-    }
-
-    /* ── GALLERY ── */
-    .gallery-section { background: var(--white); }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 32px;
-    }
-    .gallery-grid figure {
-      position: relative;
-      overflow: hidden;
-      aspect-ratio: 1;
-    }
-    .gallery-grid figure.tall { aspect-ratio: 1 / 1.5; grid-row: span 2; }
-    .gallery-grid img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s;
-    }
-    .gallery-grid figure:hover img { transform: scale(1.05); }
-
-    /* ── EVENT CARD (light) ── */
-    .event-strip {
-      background: linear-gradient(120deg, var(--sun) 0%, var(--sun-light) 100%);
-      color: var(--night);
-      padding: 36px clamp(24px, 4vw, 48px);
-    }
-    .event-strip-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 100px 1fr auto;
-      gap: 28px;
-      align-items: center;
-    }
-    .event-strip img {
-      width: 100px; height: 100px; object-fit: cover;
-      border-radius: 4px;
-      border: 2px solid rgba(0,0,0,0.08);
-    }
-    .event-strip h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      font-weight: 700;
-    }
-    .event-strip p {
-      font-size: 14px;
-      color: rgba(12,31,42,0.78);
-    }
-
-    /* ── KONTAKT ── */
-    .kontakt-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: clamp(40px, 6vw, 80px);
-      align-items: start;
-    }
-    .kontakt-info { display: flex; flex-direction: column; gap: 28px; }
-    .kontakt-item { display: flex; gap: 18px; }
-    .kontakt-icon {
-      width: 48px; height: 48px;
-      border-radius: 4px;
-      background: var(--night);
-      color: var(--white);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      font-size: 20px;
-    }
-    .kontakt-item-text h4 {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--sun);
-      margin-bottom: 6px;
-    }
-    .kontakt-item-text p { font-size: 15px; color: var(--text); line-height: 1.7; }
-    .kontakt-item-text a {
-      color: var(--sea);
-      text-decoration: none;
-    }
-    .kontakt-item-text a:hover { text-decoration: underline; }
-    .kontakt-map {
-      border-radius: 4px;
-      overflow: hidden;
-      box-shadow: 0 4px 24px rgba(12,31,42,0.12);
-    }
-    .kontakt-map iframe {
-      width: 100%; height: 480px;
-      border: none; display: block;
-    }
-    .contact-form {
-      background: var(--white);
-      border-radius: 4px;
-      padding: 36px;
-      box-shadow: 0 2px 20px rgba(12,31,42,0.08);
-      border: 1px solid var(--line);
-    }
-    .contact-form h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--night);
-      margin-bottom: 22px;
-    }
-    .form-group { margin-bottom: 18px; }
-    .form-group label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-soft);
-      margin-bottom: 7px;
-    }
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid var(--line);
-      border-radius: 3px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      color: var(--text);
-      background: var(--paper);
-      transition: border-color 0.2s, background 0.2s;
-      outline: none;
-    }
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus {
-      border-color: var(--sea);
-      background: var(--white);
-    }
-    .form-group textarea { min-height: 110px; resize: vertical; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--night);
-      color: rgba(255,255,255,0.6);
-      padding: 56px clamp(24px, 4vw, 48px) 28px;
-    }
-    .footer-inner { max-width: 1200px; margin: 0 auto; }
-    .footer-top {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1fr;
-      gap: 48px;
-      padding-bottom: 40px;
-      margin-bottom: 32px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-    .footer-brand .brand-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 4px;
-    }
-    .footer-brand .brand-sub {
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      color: rgba(255,255,255,0.4);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .footer-brand p { font-size: 13px; line-height: 1.7; }
-    .footer-col h5 {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--white);
-      margin-bottom: 14px;
-    }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .footer-col ul li a {
-      color: rgba(255,255,255,0.55);
-      text-decoration: none;
-      font-size: 13px;
-      cursor: pointer;
-      transition: color 0.2s;
-    }
-    .footer-col ul li a:hover { color: var(--white); }
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
-    .footer-bottom a:hover { color: var(--white); }
-
-    /* ── CTA Banner ── */
-    .cta-banner {
-      background: linear-gradient(135deg, var(--sea) 0%, var(--night) 100%);
-      padding: 56px clamp(24px, 4vw, 48px);
-      text-align: center;
-      color: var(--white);
-    }
-    .cta-banner h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 36px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .cta-banner p {
-      font-size: 16px;
-      color: rgba(255,255,255,0.72);
-      margin-bottom: 28px;
-    }
-    .cta-btns {
-      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 980px) {
-      .about-grid { grid-template-columns: 1fr; }
-      .about-img img { height: 380px; }
-      .band-grid { grid-template-columns: 1fr; }
-      .kontakt-grid { grid-template-columns: 1fr; }
-      .offers-grid { grid-template-columns: 1fr; }
-      .offer-card { aspect-ratio: 16/9; }
-      .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
-      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
-      .event-strip-inner { grid-template-columns: 80px 1fr; }
-      .event-strip a { grid-column: 1 / -1; justify-self: start; }
-    }
-    @media (max-width: 720px) {
-      nav#mainNav { padding: 0 18px; height: 64px; }
-      nav#mainNav .nav-burger { display: block; }
-      .nav-links {
-        position: fixed;
-        top: 64px; right: 0;
-        background: rgba(12,31,42,0.98);
-        backdrop-filter: blur(8px);
-        flex-direction: column;
-        padding: 18px 18px 28px;
-        gap: 4px;
-        width: 80%; max-width: 320px;
-        height: calc(100vh - 64px);
-        transform: translateX(100%);
-        transition: transform 0.3s;
-        align-items: stretch;
-      }
-      nav#mainNav.open .nav-links { transform: translateX(0); }
-      .nav-links a {
-        padding: 14px 16px;
-        font-size: 16px;
-        border-radius: 3px;
-      }
-      .nav-cta { margin-top: 8px; text-align: center; }
-      .hero { min-height: 580px; }
-      .status-bar { flex-direction: column; padding: 20px 16px; }
-      .status-item { padding: 14px 0; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
-      .status-item:last-child { border-bottom: none; }
-      .footer-top { grid-template-columns: 1fr; gap: 24px; }
-      .form-row { grid-template-columns: 1fr; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-      .gallery-grid figure.tall { grid-row: span 1; aspect-ratio: 1; }
-      .menu-banner { flex-direction: column; align-items: flex-start; }
-      .tabs-nav { top: 64px; }
-      .tab-btn { padding: 18px 22px; font-size: 14px; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-i18n-title="index.meta.title" data-i18n-desc="index.meta.description">
 
-<!-- ─────────── NAV ─────────── -->
 <nav id="mainNav">
-  <a class="nav-logo" onclick="showPage('home')">
-    <img src="assets/logo.png" alt="Strandbad Utting Logo">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">AI</div>
     <div class="nav-logo-text">
-      <span class="brand">Strandbad Utting</span>
-      <span class="sub">Am Ammersee</span>
+      <span class="brand" data-i18n="nav.brand">Artificial Intelligence</span>
+      <span class="sub" data-i18n="nav.sub">Fundamentals &amp; Deep Dive</span>
     </div>
   </a>
-  <button class="nav-burger" aria-label="Menü öffnen" onclick="toggleNav()">
-    <span></span><span></span><span></span>
-  </button>
-  <ul class="nav-links">
-    <li><a onclick="showPage('home')" id="nav-home" class="active">Startseite</a></li>
-    <li><a onclick="showPage('strandbad')" id="nav-strandbad">Strandbad</a></li>
-    <li><a onclick="showPage('sommerkarte')" id="nav-sommerkarte">Sommerkarte</a></li>
-    <li><a onclick="showPage('geschichte')" id="nav-geschichte">Geschichte</a></li>
-    <li><a onclick="showPage('kontakt')" id="nav-kontakt">Kontakt</a></li>
-    <li><a onclick="showPage('kontakt')" class="nav-cta">Anfahrt</a></li>
-  </ul>
+  <div class="nav-actions">
+    <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch to German">DE</button>
+    <button class="nav-burger" aria-label="Open menu" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active" data-i18n="nav.fundamentals">Fundamentals</a></li>
+      <li><a href="governance.html" data-i18n="nav.governance">Governance</a></li>
+      <li><a href="#inhalt" class="nav-cta" data-i18n="nav.toc">Table of Contents</a></li>
+    </ul>
+  </div>
 </nav>
 
-<!-- ═══════════════════════════════════════
-     PAGE: HOME
-     ═══════════════════════════════════════ -->
-<div class="page active" id="page-home">
-
-  <!-- HERO -->
-  <div class="hero">
-    <img class="hero-img" src="assets/photos/lake-tree.jpg" alt="Strandbad Utting am Ammersee mit Sprungturm und Baum">
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <div class="hero-eyebrow">Utting am Ammersee · Seit 1929</div>
-      <h1 class="hero-title">Baden. <em>Springen.</em><br>Sitzenbleiben.</h1>
-      <p class="hero-subtitle">Strandbad mit 10‑Meter‑Sprungturm, Biergarten unter alten Bäumen und langen Sommerabenden direkt am See.</p>
-      <div class="hero-cards">
-        <div class="hero-card" onclick="showPage('strandbad')">
-          <div class="hero-card-icon">🏖️</div>
-          <div class="hero-card-label">Strandbad</div>
-        </div>
-        <div class="hero-card" onclick="showPage('strandbad'); setTimeout(()=>setTab('sprungturm'),100)">
-          <div class="hero-card-icon">🪜</div>
-          <div class="hero-card-label">Sprungturm</div>
-        </div>
-        <div class="hero-card" onclick="showPage('sommerkarte')">
-          <div class="hero-card-icon">🍻</div>
-          <div class="hero-card-label">Sommerkarte</div>
-        </div>
-        <div class="hero-card" onclick="showPage('kontakt')">
-          <div class="hero-card-icon">📍</div>
-          <div class="hero-card-label">Anfahrt</div>
-        </div>
-      </div>
-    </div>
-    <div class="hero-scroll">Scrollen</div>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-i18n="hero.eyebrow">From Zero to One Hundred</div>
+    <h1 class="hero-title" data-i18n="hero.title" data-i18n-html>Artificial Intelligence <em>Explained</em></h1>
+    <p class="hero-subtitle" data-i18n="hero.subtitle">A structured guide through the history, mathematics, and practice of AI — from simple functions and loss functions to transformers and large language models.</p>
   </div>
-
-  <!-- STATUS BAR -->
-  <div class="status-bar">
-    <div class="status-item">
-      <div class="status-num">~100</div>
-      <div class="status-label"><strong>Jahre</strong>Tradition am Ammersee</div>
-    </div>
-    <div class="status-item">
-      <div class="status-num">10m</div>
-      <div class="status-label"><strong>Sprungturm</strong>Wahrzeichen von Utting</div>
-    </div>
-    <div class="status-item">
-      <div class="status-num">∞</div>
-      <div class="status-label"><strong>Freier Zugang</strong>Direkt zum See</div>
-    </div>
-    <div class="status-item">
-      <div class="status-num">2025</div>
-      <div class="status-label"><strong>Neue Küche</strong>Pächter Miene Gruber</div>
-    </div>
-  </div>
-
-  <!-- ÖFFNUNGSZEITEN -->
-  <section class="hours-section" id="oeffnungszeiten">
-    <div class="section-inner">
-      <div class="section-eyebrow">Heute geöffnet?</div>
-      <h2 class="section-title">Öffnungszeiten<br><em>auf einen Blick</em></h2>
-      <p class="section-lead">Bei gutem Wetter — also ab&nbsp;15&nbsp;°C und Sonnenschein — sind Strandbad und Biergarten täglich da. Der Sprungturm hat eigene Zeiten, weil er unter Aufsicht läuft.</p>
-
-      <div class="hours-grid">
-        <div class="hours-card">
-          <div class="hours-tag">Strandbad &amp; Biergarten</div>
-          <h4>Bei gutem Wetter</h4>
-          <div class="hours-line"><span>Mo – So</span><span>10:00 – 22:00</span></div>
-          <div class="hours-line"><span>Saisonstart</span><span>1. Mai 2026</span></div>
-        </div>
-        <div class="hours-card">
-          <div class="hours-tag">Sprungturm</div>
-          <h4>Mit Aufsicht</h4>
-          <div class="hours-line"><span>Mo – Do</span><span>14:00 – 21:00</span></div>
-          <div class="hours-line"><span>Fr – So &amp; Ferien</span><span>12:00 – 21:00</span></div>
-        </div>
-        <div class="hours-card">
-          <div class="hours-tag">Saison</div>
-          <h4>Sommerbetrieb 2026</h4>
-          <div class="hours-line"><span>Eröffnung</span><span>1. Mai 2026</span></div>
-          <div class="hours-line"><span>Saisonende</span><span>September</span></div>
-        </div>
-      </div>
-
-      <div class="hours-note">
-        <strong>Wetterregel:</strong> Strandbad und Biergarten öffnen <strong>ab 15&nbsp;°C und Sonnenschein</strong>. Bei wechselhaftem Wetter bitte vorher kurz anrufen oder auf Instagram nachsehen — wir halten dort den Tagesstatus aktuell.
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="about-section">
-    <div class="section-inner">
-      <div class="about-grid">
-        <div class="about-img">
-          <img src="assets/photos/lake-tree.jpg" alt="Alter Baum, Liegewiese und Sprungturm im Strandbad Utting">
-          <div class="about-img-badge">
-            <div class="year">1929</div>
-            <div class="year-label">Seit fast 100 Jahren</div>
-          </div>
-        </div>
-        <div class="about-text">
-          <div class="section-eyebrow">Sommerort am See</div>
-          <h2 class="section-title">Ein Ort für alle,<br>die den See <em>einfach mögen</em></h2>
-          <p>Das Strandbad Utting liegt in einer kleinen Bucht am Ammersee — mit altem Baumbestand, freier Liegewiese, Holzdeck und dem markanten Sprungturm als Wahrzeichen.</p>
-          <p>Seit der Saison 2025 führt Martin „Miene&#39;&#39; Gruber das Bad weiter, mit erneuerter Küche und einem klaren Bild: <strong>einladender, gemütlicher und ehrlich</strong> — Strandbad und Biergarten gehören zusammen.</p>
-          <div class="about-features">
-            <div class="about-feature">10‑Meter‑Sprungturm direkt am Wasser</div>
-            <div class="about-feature">Liegewiese, Holzdeck und Badebucht</div>
-            <div class="about-feature">Biergarten mit ca. 100 Plätzen</div>
-            <div class="about-feature">Frische Küche, Kaffeebar &amp; Eis</div>
-            <div class="about-feature">Bayerisch, ehrlich, am Ammersee daheim</div>
-          </div>
-          <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
-            <a class="btn btn-primary" onclick="showPage('strandbad')">Zum Strandbad</a>
-            <a class="btn btn-outline" onclick="showPage('sommerkarte')">Sommerkarte ansehen</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- OFFERS GRID -->
-  <section class="offer-section" style="padding-top: 80px; padding-bottom: 0;">
-    <div class="section-inner">
-      <div class="section-eyebrow">Was Sie hier finden</div>
-      <h2 class="section-title">Sommer am See,<br><em>auf drei Arten</em></h2>
-      <p class="section-lead">Von der Liegewiese in den Schatten, vom Holzdeck auf den Turm, vom Sprung in den Biergarten. Drei Bereiche, ein Nachmittag.</p>
-    </div>
-    <div class="offers-grid">
-      <div class="offer-card" onclick="showPage('strandbad')">
-        <img src="assets/yd/yd11-crowd-water.jpg" alt="Liegewiese und See im Strandbad Utting">
-        <div class="offer-card-overlay">
-          <div class="offer-card-tag">Strandbad</div>
-          <div class="offer-card-title">Liegewiese &amp; See</div>
-          <div class="offer-card-desc">Freier Seezugang, Holzdeck und Schatten unter alten Bäumen — Platz zum Liegen, Reden und Eintauchen.</div>
-          <div class="offer-card-cta">Mehr erfahren</div>
-        </div>
-      </div>
-      <div class="offer-card" onclick="showPage('strandbad'); setTimeout(()=>setTab('sprungturm'),100)">
-        <img src="assets/yd/yd05-tower-crowd.jpg" alt="10 Meter Sprungturm Strandbad Utting">
-        <div class="offer-card-overlay">
-          <div class="offer-card-tag">Wahrzeichen</div>
-          <div class="offer-card-title">10 Meter Sprungturm</div>
-          <div class="offer-card-desc">Das Stück Utting, das man vom Schiff aus erkennt. Drei Plattformen, klare Aufsichtszeiten — für Mutige aller Größen.</div>
-          <div class="offer-card-cta">Mehr erfahren</div>
-        </div>
-      </div>
-      <div class="offer-card" onclick="showPage('sommerkarte')">
-        <img src="assets/photos/biergarten-night.jpg" alt="Biergarten am Strandbad Utting bei Nacht">
-        <div class="offer-card-overlay">
-          <div class="offer-card-tag">Biergarten &amp; Küche</div>
-          <div class="offer-card-title">Sommerkarte</div>
-          <div class="offer-card-desc">Bratwurst, überbackene Baguettes, Obatzda, Tegernseer vom Fass und Spritz auf der Surfboard‑Karte. Alles handgeschrieben, alles ehrlich.</div>
-          <div class="offer-card-cta">Karte ansehen</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HISTORY TEASER -->
-  <section class="band-section">
-    <div class="section-inner">
-      <div class="band-grid">
-        <img src="assets/yd/yd06-band.jpg" alt="Live-Musik im Strandbad Utting">
-        <div>
-          <div class="section-eyebrow">Tradition trifft Neustart</div>
-          <h2 class="section-title">Fast 100 Jahre <em>am Wasser</em></h2>
-          <p>Das Strandbad gehört seit Generationen zu Utting. Denkmalgeschützt, in einer kleinen Bucht versteckt, mit dem Sprungturm als Marke vom Ufer bis weit auf den See.</p>
-          <p>2029 wird das Bad 100. Bis dahin schreiben der neue Pächter Miene Gruber und sein Team das nächste Kapitel: <strong>frische Küche, klare Atmosphäre, ehrliches Bayern</strong>. Ohne den Charme zu verbiegen, der den Ort ausmacht.</p>
-          <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
-            <a class="btn btn-white" onclick="showPage('geschichte')">Zur Geschichte</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EVENT STRIP -->
-  <div class="event-strip">
-    <div class="event-strip-inner">
-      <img src="assets/photos/event-bluekilla.jpg" alt="Tanz in den Mai mit Bluekilla im Strandbad Utting">
-      <div>
-        <h3>Tanz in den Mai mit Bluekilla</h3>
-        <p>30. April 2026 ab 20:00 Uhr — Live im Strandbad Utting. Saisonstart, lange Tafeln, der Turm leuchtet.</p>
-      </div>
-      <a class="btn btn-outline" onclick="showPage('kontakt')">Adresse</a>
-    </div>
-  </div>
-
-  <!-- GALLERY TEASER -->
-  <section class="gallery-section">
-    <div class="section-inner">
-      <div class="section-eyebrow">Bilder</div>
-      <h2 class="section-title">Stimmungen <em>am See</em></h2>
-      <p class="section-lead">Von der frühen Sonne über dem Wasser bis zur Lichterkette im Biergarten — ein Tag im Strandbad Utting.</p>
-      <div class="gallery-grid">
-        <figure class="tall"><img src="assets/yd/yd03-bratwurst.jpg" alt="Bratwurstplatte mit Sprungturm im Hintergrund"></figure>
-        <figure><img src="assets/photos/biergarten-night.jpg" alt="Biergarten bei Nacht mit Lichterkette"></figure>
-        <figure><img src="assets/yd/yd07-kaffee.jpg" alt="Kaffeebar im Strandbad"></figure>
-        <figure><img src="assets/photos/eis.jpg" alt="Eistafel und Sprungturm"></figure>
-        <figure><img src="assets/yd/yd08-bar1.jpg" alt="Hinter der Bar"></figure>
-        <figure><img src="assets/photos/seating-night.jpg" alt="Sitzplätze mit Lichtern"></figure>
-        <figure><img src="assets/yd/yd02-evening.jpg" alt="Abendstimmung am See"></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA BANNER -->
-  <div class="cta-banner">
-    <h3>Saison 2026 ist eröffnet</h3>
-    <p>Bei gutem Wetter täglich offen. Reinkommen, Platz suchen, sitzenbleiben.</p>
-    <div class="cta-btns">
-      <a class="btn btn-white" onclick="showPage('sommerkarte')">Sommerkarte</a>
-      <a class="btn btn-ghost" onclick="showPage('kontakt')">Anfahrt &amp; Kontakt</a>
-    </div>
-  </div>
-
+  <a class="hero-scroll" href="#inhalt" data-i18n="hero.scroll">Continue reading</a>
 </div>
 
-<!-- ═══════════════════════════════════════
-     PAGE: STRANDBAD
-     ═══════════════════════════════════════ -->
-<div class="page" id="page-strandbad">
-  <div class="page-hero">
-    <img src="assets/yd/yd11-crowd-water.jpg" alt="Strandbad Utting am Ammersee">
-    <div class="page-hero-overlay"></div>
-    <div class="page-hero-content">
-      <div class="page-hero-eyebrow">Baden &amp; Sprungturm · Ammersee</div>
-      <h1 class="page-hero-title">Strandbad &amp; <em>Sprungturm</em></h1>
-    </div>
+<!-- MILESTONES -->
+<div class="status-bar">
+  <div class="status-item">
+    <div class="status-num">1950</div>
+    <div class="status-label"><strong data-i18n="milestone.1950.title">Turing Test</strong><span data-i18n="milestone.1950.desc">Alan Turing defines machine thinking</span></div>
   </div>
-
-  <div class="tabs-nav">
-    <div class="tabs-inner">
-      <button class="tab-btn active" data-group="strandbad" onclick="setTab('liegewiese')">Liegewiese &amp; Bucht</button>
-      <button class="tab-btn" data-group="strandbad" onclick="setTab('sprungturm')">10‑Meter‑Sprungturm</button>
-      <button class="tab-btn" data-group="strandbad" onclick="setTab('familie')">Familie &amp; Sicherheit</button>
-      <button class="tab-btn" data-group="strandbad" onclick="setTab('infos')">Eintritt &amp; Regeln</button>
-    </div>
+  <div class="status-item">
+    <div class="status-num">1958</div>
+    <div class="status-label"><strong data-i18n="milestone.1958.title">Perceptron</strong><span data-i18n="milestone.1958.desc">First trainable neuron model</span></div>
   </div>
-
-  <!-- TAB: LIEGEWIESE -->
-  <div class="tab-content active" id="tab-liegewiese">
-    <section>
-      <div class="section-inner">
-        <div class="about-grid">
-          <div class="about-img">
-            <img src="assets/photos/lake-tree.jpg" alt="Liegewiese mit altem Baum und See">
-            <div class="about-img-badge">
-              <div class="year">~100m</div>
-              <div class="year-label">Seezugang</div>
-            </div>
-          </div>
-          <div class="about-text">
-            <div class="section-eyebrow">Bucht, Wiese, Holzdeck</div>
-            <h2 class="section-title">Direkt am <em>Wasser</em></h2>
-            <p>Das Strandbad ist in der kleinen Bucht zwischen Bootshäusern und Sprungturm gelegen. Eine offene Liegewiese, Schatten unter alten Bäumen, ein Holzdeck am Wasser — keine Animation, kein Trubel, dafür viel Luft.</p>
-            <p>Wer Ammersee mag, fühlt sich sofort daheim: Wiesensaum, Schwalben, das Pfeifen vom Dampfersteg in der Ferne, und ab und zu der Sprung vom Turm.</p>
-            <div class="about-features">
-              <div class="about-feature">Freie Liegewiese mit altem Baumbestand</div>
-              <div class="about-feature">Holzdeck mit Treppen ins Wasser</div>
-              <div class="about-feature">Badebucht ohne starke Strömung</div>
-              <div class="about-feature">Eines der wenigen Bäder am Ammersee mit freiem Zugang</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="status-item">
+    <div class="status-num">2012</div>
+    <div class="status-label"><strong data-i18n="milestone.2012.title">Deep Learning</strong><span data-i18n="milestone.2012.desc">AlexNet revolutionizes image recognition</span></div>
   </div>
-
-  <!-- TAB: SPRUNGTURM -->
-  <div class="tab-content" id="tab-sprungturm">
-    <section>
-      <div class="section-inner">
-        <div class="about-grid" style="grid-template-columns: 1.1fr 1fr;">
-          <div class="about-text">
-            <div class="section-eyebrow">Wahrzeichen</div>
-            <h2 class="section-title">10 Meter <em>nach unten</em></h2>
-            <p>Drei Plattformen, in 1, 3 und 10 Metern. Die hohe Plattform ist das Stück Utting, das man vom Schiff aus erkennt — und manchmal die längste Schlange am See.</p>
-            <p>Der Turm läuft <strong>nur unter Aufsicht</strong>. Das schützt vor allem die Mutigen, denen es fast egal ist.</p>
-          </div>
-          <div class="about-img">
-            <img src="assets/yd/yd05-tower-crowd.jpg" alt="Sprungturm im Strandbad Utting" style="height: 480px;">
-          </div>
-        </div>
-
-        <div class="hours-grid" style="margin-top: 56px;">
-          <div class="hours-card">
-            <div class="hours-tag">Mo – Do</div>
-            <h4>Schultag</h4>
-            <div class="hours-line"><span>Geöffnet</span><span>14:00 – 21:00</span></div>
-            <div class="hours-line"><span>Aufsicht</span><span>vor Ort</span></div>
-          </div>
-          <div class="hours-card">
-            <div class="hours-tag">Fr – So</div>
-            <h4>Wochenende</h4>
-            <div class="hours-line"><span>Geöffnet</span><span>12:00 – 21:00</span></div>
-            <div class="hours-line"><span>Aufsicht</span><span>vor Ort</span></div>
-          </div>
-          <div class="hours-card">
-            <div class="hours-tag">Schulferien</div>
-            <h4>Bayrische Ferien</h4>
-            <div class="hours-line"><span>Geöffnet</span><span>12:00 – 21:00</span></div>
-            <div class="hours-line"><span>Wetter</span><span>nach Lage</span></div>
-          </div>
-        </div>
-
-        <div class="hours-note" style="margin-top: 24px;">
-          <strong>Wichtig:</strong> Bei Gewitter, sehr starkem Wind oder unklarer Wetterlage kann der Turm kurzfristig schließen — das entscheidet die Aufsicht vor Ort. Bitte Anweisungen folgen.
-        </div>
-      </div>
-    </section>
+  <div class="status-item">
+    <div class="status-num">2017</div>
+    <div class="status-label"><strong data-i18n="milestone.2017.title">Transformer</strong><span data-i18n="milestone.2017.desc">Attention is All You Need</span></div>
   </div>
-
-  <!-- TAB: FAMILIE -->
-  <div class="tab-content" id="tab-familie">
-    <section>
-      <div class="section-inner">
-        <div class="section-eyebrow">Mit Kindern und ohne</div>
-        <h2 class="section-title">Familie &amp; <em>Sicherheit</em></h2>
-        <p class="section-lead">Das Strandbad ist als Freibad organisiert. Eine flache Bucht, Sicht auf den Sprungturm und Aufsicht in den ausgewiesenen Zeiten — alles in Reichweite.</p>
-
-        <div class="info-grid">
-          <div class="info-card">
-            <h4>Badeaufsicht</h4>
-            <p>Die Badeaufsicht ist eng mit dem Betrieb verzahnt. Bei Schwimmen außerhalb der Aufsichtszeiten gilt: auf eigene Verantwortung — wie überall am See.</p>
-          </div>
-          <div class="info-card">
-            <h4>Flache Bucht</h4>
-            <p>Der Einstieg ist flach und übersichtlich, gut für kleine Kinder. Das Holzdeck ist die natürliche Eltern‑Tribüne.</p>
-          </div>
-          <div class="info-card">
-            <h4>Hausordnung</h4>
-            <p>Bitte Anweisungen vom Team und der Aufsicht folgen. Die ausgehängte Hausordnung gilt — sie ist kurz und eindeutig.</p>
-          </div>
-          <div class="info-card">
-            <h4>UV‑Index am Eingang</h4>
-            <p>Am Kioskhaus hängt eine farbige UV‑Index‑Tafel. Vor allem an Hochsommer­tagen gut, kurz draufzuschauen.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- TAB: INFOS -->
-  <div class="tab-content" id="tab-infos">
-    <section>
-      <div class="section-inner">
-        <div class="section-eyebrow">Eintritt &amp; gut zu wissen</div>
-        <h2 class="section-title">Praktisches <em>auf einen Blick</em></h2>
-        <p class="section-lead">Die genauen Eintrittspreise und Saisonkarten 2026 bestätigt der Betrieb vor dem Saisonstart. Falls hier noch ein konkreter Tarif fehlt, einfach kurz beim Team nachfragen — wir tragen es nach.</p>
-
-        <div class="menu-grid">
-          <div class="menu-card">
-            <h3>Eintritt 2026</h3>
-            <div class="menu-sub">Wird vom Betrieb bestätigt</div>
-            <ul class="menu-list">
-              <li><span class="name">Erwachsene</span><span class="price">tba</span></li>
-              <li><span class="name">Jugendliche / Schüler</span><span class="price">tba</span></li>
-              <li><span class="name">Kinder bis 6</span><span class="price">tba</span></li>
-              <li><span class="name">Familienkarte</span><span class="price">tba</span></li>
-              <li><span class="name">Saisonkarte</span><span class="price">tba</span></li>
-            </ul>
-            <div class="menu-meta">Sobald die Tarife für 2026 bestätigt sind, erscheinen sie hier mit Beträgen. Aktuelle Auskunft am Eingang oder telefonisch.</div>
-          </div>
-
-          <div class="menu-card">
-            <h3>Auf dem Gelände</h3>
-            <div class="menu-sub">Was Sie finden</div>
-            <ul class="menu-list">
-              <li><span class="name">Toiletten &amp; Umkleiden</span><span class="price">vorhanden</span></li>
-              <li><span class="name">Duschen</span><span class="price">am Ufer</span></li>
-              <li><span class="name">Kioskhaus &amp; Küche</span><span class="price">erneuert</span></li>
-              <li><span class="name">Biergarten</span><span class="price">~100 Plätze</span></li>
-              <li><span class="name">UV‑Index‑Anzeige</span><span class="price">am Eingang</span></li>
-            </ul>
-            <div class="menu-meta">Konkrete Details (z.&nbsp;B. Spinde, Liegen, Sonnenschirme, Hunde, Barriere­armut) bitte beim Team vor Ort erfragen.</div>
-          </div>
-
-          <div class="menu-card">
-            <h3>Wetterregel</h3>
-            <div class="menu-sub">Bei gutem Wetter</div>
-            <ul class="menu-list">
-              <li><span class="name">Öffnung Bad &amp; Biergarten</span><span class="price">10 – 22 Uhr</span></li>
-              <li><span class="name">Mindesttemperatur</span><span class="price">15 °C</span></li>
-              <li><span class="name">Sonne</span><span class="price">erforderlich</span></li>
-              <li><span class="name">Regen / Sturm</span><span class="price">geschlossen</span></li>
-            </ul>
-            <div class="menu-meta">Auf Instagram (@strandbad_utting) wird der Tagesstatus oft verlässlich gepostet.</div>
-          </div>
-        </div>
-
-        <h3 style="margin-top: 56px; margin-bottom: 18px; font-family: 'Playfair Display', serif; font-size: 26px; color: var(--night);">Häufige Fragen</h3>
-        <details class="faq" open>
-          <summary>Ist heute geöffnet?</summary>
-          <p>Ab 15&nbsp;°C und Sonnenschein ist das Strandbad inklusive Biergarten von 10 bis 22 Uhr geöffnet. Bei Regen, Wind oder unklarer Wetterlage bitte vorher kurz auf Instagram (@strandbad_utting) schauen oder anrufen.</p>
-        </details>
-        <details class="faq">
-          <summary>Wann ist der Sprungturm offen?</summary>
-          <p>Mo–Do von 14:00 bis 21:00 Uhr, Fr–So und in den bayerischen Schulferien von 12:00 bis 21:00 Uhr. Der Turm ist nur unter Aufsicht offen und kann bei Wetter kurzfristig schließen.</p>
-        </details>
-        <details class="faq">
-          <summary>Was kostet der Eintritt?</summary>
-          <p>Die genauen Tarife für die Saison 2026 werden vom Betreiber freigegeben. Sobald sie bestätigt sind, erscheinen sie hier — bis dahin gilt die Auskunft am Eingang.</p>
-        </details>
-        <details class="faq">
-          <summary>Kann ich im Biergarten essen, ohne ins Bad zu gehen?</summary>
-          <p>Ja, der Biergarten ist Teil des Strandbads, hat aber eine eigene Tagesrolle. Konkrete Details (Eintrittspflicht oder freier Zugang in Randzeiten) bitte beim Team erfragen.</p>
-        </details>
-        <details class="faq">
-          <summary>Sind Hunde erlaubt?</summary>
-          <p>Es gilt die offizielle Hausordnung am Eingang. Bei Unsicherheit einfach kurz beim Team nachfragen.</p>
-        </details>
-      </div>
-    </section>
-  </div>
-
-  <!-- CTA -->
-  <div class="cta-banner">
-    <h3>Heute schon am Wasser?</h3>
-    <p>Bei gutem Wetter: einfach vorbeikommen. Reservierung im Bad nicht nötig.</p>
-    <div class="cta-btns">
-      <a class="btn btn-white" onclick="showPage('sommerkarte')">Sommerkarte</a>
-      <a class="btn btn-ghost" onclick="showPage('kontakt')">Anfahrt</a>
-    </div>
+  <div class="status-item">
+    <div class="status-num">2024</div>
+    <div class="status-label"><strong data-i18n="milestone.2024.title">EU AI Act</strong><span data-i18n="milestone.2024.desc">Harmonized legal framework for AI</span></div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════
-     PAGE: SOMMERKARTE
-     ═══════════════════════════════════════ -->
-<div class="page" id="page-sommerkarte">
-  <div class="page-hero">
-    <img src="assets/photos/biergarten-night.jpg" alt="Biergarten Strandbad Utting bei Nacht">
-    <div class="page-hero-overlay"></div>
-    <div class="page-hero-content">
-      <div class="page-hero-eyebrow">Biergarten &amp; Küche · Sommerkarte</div>
-      <h1 class="page-hero-title">Sommerkarte <em>2026</em></h1>
+<!-- TABLE OF CONTENTS -->
+<section id="inhalt">
+  <div class="section-inner">
+    <div class="section-eyebrow" data-i18n="toc.eyebrow">Overview</div>
+    <h2 class="section-title" data-i18n="toc.title" data-i18n-html>Table of <em>Contents</em></h2>
+    <p class="section-lead" data-i18n="toc.lead">All chapters on one page — scroll through or jump directly to your topic of interest.</p>
+    <div class="toc-grid">
+      <a class="toc-link" href="#geschichte"><span class="toc-num">01</span><span class="toc-label" data-i18n="toc.01">History of AI</span></a>
+      <a class="toc-link" href="#funktionen"><span class="toc-num">02</span><span class="toc-label" data-i18n="toc.02">Functions &amp; Neurons</span></a>
+      <a class="toc-link" href="#loss"><span class="toc-num">03</span><span class="toc-label" data-i18n="toc.03">Loss Functions</span></a>
+      <a class="toc-link" href="#backprop"><span class="toc-num">04</span><span class="toc-label" data-i18n="toc.04">Backpropagation</span></a>
+      <a class="toc-link" href="#training"><span class="toc-num">05</span><span class="toc-label" data-i18n="toc.05">Training &amp; Optimization</span></a>
+      <a class="toc-link" href="#architekturen"><span class="toc-num">06</span><span class="toc-label" data-i18n="toc.06">Architectures</span></a>
+      <a class="toc-link" href="#evaluation"><span class="toc-num">07</span><span class="toc-label" data-i18n="toc.07">Evaluation</span></a>
+      <a class="toc-link" href="#moderne-ki"><span class="toc-num">08</span><span class="toc-label" data-i18n="toc.08">Modern AI</span></a>
     </div>
   </div>
+</section>
 
-  <div class="tabs-nav">
-    <div class="tabs-inner">
-      <button class="tab-btn active" data-group="sommerkarte" onclick="setTab('speisen')">Heute gibt&#39;s</button>
-      <button class="tab-btn" data-group="sommerkarte" onclick="setTab('baguettes')">Überbackene Baguettes</button>
-      <button class="tab-btn" data-group="sommerkarte" onclick="setTab('drinks')">Bier &amp; Drinks</button>
-      <button class="tab-btn" data-group="sommerkarte" onclick="setTab('kaffee')">Kaffeebar</button>
-      <button class="tab-btn" data-group="sommerkarte" onclick="setTab('eis')">Eis</button>
-    </div>
-  </div>
+<!-- 01: HISTORY -->
+<section id="geschichte" class="section-alt">
+  <div class="section-inner">
+    <div class="section-eyebrow" data-i18n="geschichte.eyebrow">Chapter 01</div>
+    <h2 class="section-title" data-i18n="geschichte.title" data-i18n-html>History of <em>AI</em></h2>
+    <p class="section-lead" data-i18n="geschichte.lead">Artificial intelligence is not a sudden breakthrough, but the result of decades of theoretical and practical work — with periods of great euphoria and deep skepticism.</p>
 
-  <!-- TAB: SPEISEN -->
-  <div class="tab-content active" id="tab-speisen">
-    <section>
-      <div class="section-inner">
-        <div class="menu-banner">
-          <img src="assets/yd/yd03-bratwurst.jpg" alt="Brezen-Tablett am Wasser" style="width: 130px; height: 130px; object-fit: cover; border-radius: 4px; flex-shrink: 0;">
-          <div class="menu-banner-text">
-            <h3>Heute gibt&#39;s</h3>
-            <p>Die Karte hängt auf zwei Surfbrettern am Kiosk und wird je nach Tag handgeschrieben angepasst. Hier die typische Auswahl:</p>
-          </div>
+    <div class="two-col">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1943</div>
+          <p data-i18n="geschichte.timeline.1943">Warren McCulloch and Walter Pitts model the neuron as a logic circuit — the theoretical foundation for artificial neurons.</p>
         </div>
-
-        <div class="menu-grid">
-          <div class="menu-card">
-            <h3>Brotzeit &amp; Warmes</h3>
-            <div class="menu-sub">Klassiker am See</div>
-            <ul class="menu-list">
-              <li><span class="name">Wiener mit Breze</span><span class="price">5,–</span></li>
-              <li><span class="name">Debrecziner mit Breze</span><span class="price">5,50</span></li>
-              <li><span class="name">Bratwurst i.&nbsp;d. Semmel</span><span class="price">6,50</span></li>
-              <li><span class="name">Bratwurst mit Kartoffelsalat</span><span class="price">9,50</span></li>
-              <li><span class="name">Käsekrainer i.&nbsp;d. Semmel</span><span class="price">7,–</span></li>
-              <li><span class="name">Käsekrainer mit Kartoffelsalat</span><span class="price">10,–</span></li>
-              <li><span class="name">Leberkäse in der Semmel</span><span class="price">4,50</span></li>
-              <li><span class="name">Leberkäse mit Kartoffelsalat</span><span class="price">9,–</span></li>
-            </ul>
-          </div>
-
-          <div class="menu-card">
-            <h3>Bayrisch &amp; vegetarisch</h3>
-            <div class="menu-sub">Ohne Fleisch geht auch</div>
-            <ul class="menu-list">
-              <li><span class="name">Obatzda mit Breze</span><span class="price">6,50</span></li>
-              <li><span class="name">Pommes mit Tatarensoße</span><span class="price">4,50</span></li>
-              <li><span class="name">Servietten­knödel <span class="desc">mit zerlassener Butter &amp; Parmesan</span></span><span class="price">tba</span></li>
-              <li><span class="name">Wurstsalat mit Baguette</span><span class="price">8,–</span></li>
-              <li><span class="name">Topfenstrudel</span><span class="price">4,80</span></li>
-              <li><span class="name">Croissant Royal <span class="desc">Croissant + Vanillepudding + Apfel</span></span><span class="price">5,–</span></li>
-              <li><span class="name">Süßigkeiten‑Wundertüten</span><span class="price">0,50 / 1,–</span></li>
-            </ul>
-          </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1950</div>
+          <p data-i18n="geschichte.timeline.1950">Alan Turing asks "Can machines think?" and defines the Turing test as a criterion for machine behavior.</p>
         </div>
-
-        <div class="menu-meta" style="text-align: center; margin-top: 32px; max-width: 640px; margin-left: auto; margin-right: auto;">
-          Die Tageskarte kann je nach Saison und Vorrat variieren — die Surfbretter am Kiosk sind die maßgebliche Quelle.
+        <div class="timeline-item">
+          <div class="timeline-year">1956</div>
+          <p data-i18n="geschichte.timeline.1956">The Dartmouth Conference coins the term "Artificial Intelligence." Symbolic AI and expert systems dominate the early decades.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1958</div>
+          <p data-i18n="geschichte.timeline.1958">Frank Rosenblatt develops the perceptron — a single-layer neural network that can learn patterns.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1969</div>
+          <p data-i18n="geschichte.timeline.1969">Minsky and Papert demonstrate the limits of the simple perceptron (XOR problem) — the first "AI winter" follows.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1986</div>
+          <p data-i18n="geschichte.timeline.1986">Rumelhart, Hinton, and Williams popularize backpropagation for multilayer networks — the breakthrough for deep learning.</p>
         </div>
       </div>
-    </section>
-  </div>
-
-  <!-- TAB: BAGUETTES -->
-  <div class="tab-content" id="tab-baguettes">
-    <section>
-      <div class="section-inner">
-        <div class="section-eyebrow">Aus dem Ofen</div>
-        <h2 class="section-title">Überbackene <em>Baguettes</em></h2>
-        <p class="section-lead">Frisch belegte halbe Baguettes, im Ofen überbacken — die unkomplizierte Sommer­küche im Strandbad.</p>
-
-        <div class="menu-grid">
-          <div class="menu-card">
-            <h3>Baguettes</h3>
-            <div class="menu-sub">Vom Holzofen</div>
-            <ul class="menu-list">
-              <li><span class="name">Tomate Mozzarella</span><span class="price">8,–</span></li>
-              <li><span class="name">Schinken Käse</span><span class="price">9,–</span></li>
-              <li><span class="name">Vegan <span class="desc">Zucchini, Auberginen, Tomate</span></span><span class="price">9,–</span></li>
-              <li><span class="name">Hawaii</span><span class="price">9,50</span></li>
-            </ul>
-          </div>
-          <div class="menu-card">
-            <h3>Snacks zum Teilen</h3>
-            <div class="menu-sub">Für den Tisch</div>
-            <ul class="menu-list">
-              <li><span class="name">Nachos <span class="desc">mit Käse überbacken &amp; Sweet‑Chicken‑Chili‑Sauce</span></span><span class="price">6,–</span></li>
-            </ul>
-            <div class="menu-meta">Schwankungen je nach Wochentag möglich. Bei Gruppenbestellungen einfach am Kiosk anmelden.</div>
-          </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1997</div>
+          <p data-i18n="geschichte.timeline.1997">Deep Blue defeats chess world champion Kasparov — symbolic and brute-force approaches show their strength.</p>
         </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- TAB: DRINKS -->
-  <div class="tab-content" id="tab-drinks">
-    <section>
-      <div class="section-inner">
-        <div class="section-eyebrow">Bier, Schorle, Spritz</div>
-        <h2 class="section-title">Bier &amp; <em>Drinks</em></h2>
-        <p class="section-lead">Tegernseer vom Fass, klassische Schorlen und ein paar Spritz‑Ideen aus dem Hauskonzept.</p>
-
-        <div class="menu-grid">
-          <div class="menu-card">
-            <h3>Bier vom Fass</h3>
-            <div class="menu-sub">Tegernseer &amp; Co.</div>
-            <ul class="menu-list">
-              <li><span class="name">Helles Tegernseer</span><span class="price">0,5 ℓ · 4,50</span></li>
-              <li><span class="name">Maß Helles Tegernseer</span><span class="price">1 ℓ · 8,–</span></li>
-              <li><span class="name">Urstoff Weißbier</span><span class="price">0,5 ℓ · 4,50</span></li>
-              <li><span class="name">Radler / Russ&#39;n</span><span class="price">0,5 ℓ · 4,50</span></li>
-            </ul>
-          </div>
-          <div class="menu-card">
-            <h3>Alkoholfreies</h3>
-            <div class="menu-sub">Ohne Alk, mit Sommer</div>
-            <ul class="menu-list">
-              <li><span class="name">Diverse Saftschorlen</span><span class="price">0,5 ℓ · 3,80</span></li>
-              <li><span class="name">Spezi</span><span class="price">0,5 ℓ · 3,80</span></li>
-              <li><span class="name">Wasser</span><span class="price">0,5 ℓ · 2,80</span></li>
-              <li><span class="name">Cola</span><span class="price">0,3 ℓ · 3,–</span></li>
-            </ul>
-          </div>
-          <div class="menu-card">
-            <h3>Spritz &amp; Hausmischungen</h3>
-            <div class="menu-sub">Für den langen Abend</div>
-            <ul class="menu-list">
-              <li><span class="name">Spritz <span class="desc">Campari · Aperol · Lillet</span></span><span class="price">0,5 ℓ · 8,–</span></li>
-              <li><span class="name">Venus <span class="desc">Prosecco, Rhabarber, Johannisbeere</span></span><span class="price">7,50</span></li>
-              <li><span class="name">Ammersee Royal <span class="desc">Rum/Gin, Lillet, Cointreau, Ginger Ale</span></span><span class="price">8,50</span></li>
-              <li><span class="name">Satanic Bitch Booster <span class="desc">Geschmack des Hauses · Rum/Gin, Rhabarber, Aperol, Johannisbeere</span></span><span class="price">9,–</span></li>
-              <li><span class="name">Alte Liebe <span class="desc">Prosecco, Waldmeister, Soda</span></span><span class="price">7,50</span></li>
-              <li><span class="name">Rosa Erde <span class="desc">Prosecco, Rose, Soda</span></span><span class="price">7,20</span></li>
-            </ul>
-            <div class="menu-meta">Cocktail‑Karte erweitert sich saisonal — am Tresen jederzeit nachfragen.</div>
-          </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2012</div>
+          <p data-i18n="geschichte.timeline.2012">AlexNet wins the ImageNet competition with deep convolutional neural networks and GPU training — the beginning of the modern deep learning era.</p>
         </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- TAB: KAFFEE -->
-  <div class="tab-content" id="tab-kaffee">
-    <section>
-      <div class="section-inner">
-        <div class="about-grid">
-          <div class="about-img">
-            <img src="assets/yd/yd07-kaffee.jpg" alt="Kaffeebar im Strandbad Utting" style="height: 460px;">
-          </div>
-          <div class="about-text">
-            <div class="section-eyebrow">Kaffeebar</div>
-            <h2 class="section-title">Kaffee mit <em>Aussicht</em></h2>
-            <p>Die Kaffeebar gehört seit der neuen Saison fest zum Konzept — direkt am Kiosk, mit Blick aufs Wasser. Espresso aus der Maschine, Cappuccino am Vormittag, Eiskaffee am Nachmittag.</p>
-
-            <div class="menu-card" style="margin-top: 20px; padding: 24px;">
-              <h3 style="margin-bottom: 16px;">Kaffee &amp; Heißgetränke</h3>
-              <ul class="menu-list">
-                <li><span class="name">Espresso</span><span class="price">2,–</span></li>
-                <li><span class="name">Doppio</span><span class="price">2,80</span></li>
-                <li><span class="name">Cappuccino</span><span class="price">3,20</span></li>
-                <li><span class="name">Latte</span><span class="price">3,50</span></li>
-                <li><span class="name">Lungo / Filter</span><span class="price">2,80</span></li>
-              </ul>
-            </div>
-          </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2016</div>
+          <p data-i18n="geschichte.timeline.2016">AlphaGo defeats Lee Sedol at Go — reinforcement learning and deep networks combined.</p>
         </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- TAB: EIS -->
-  <div class="tab-content" id="tab-eis">
-    <section>
-      <div class="section-inner">
-        <div class="about-grid" style="grid-template-columns: 1.1fr 1fr;">
-          <div class="about-text">
-            <div class="section-eyebrow">Langnese am See</div>
-            <h2 class="section-title">Jetzt ein <em>Eis</em></h2>
-            <p>Klassische Sommerbild­reihe: Eistafel am Kiosk, Sprungturm und See im Hintergrund. Die Auswahl wechselt mit dem Jahr — ungefähre Preise:</p>
-
-            <div class="menu-card" style="margin-top: 18px; padding: 24px;">
-              <h3 style="margin-bottom: 16px;">Eis (Auswahl)</h3>
-              <ul class="menu-list">
-                <li><span class="name">Magnum Classic</span><span class="price">3,50</span></li>
-                <li><span class="name">Magnum Mini</span><span class="price">3,50</span></li>
-                <li><span class="name">Cornetto</span><span class="price">3,30</span></li>
-                <li><span class="name">Nogger Choc</span><span class="price">3,–</span></li>
-                <li><span class="name">Solero</span><span class="price">3,50</span></li>
-                <li><span class="name">Flutschfinger</span><span class="price">2,20</span></li>
-                <li><span class="name">SPLiT</span><span class="price">2,80</span></li>
-                <li><span class="name">Riesen Happen</span><span class="price">2,80</span></li>
-              </ul>
-              <div class="menu-meta">Sortiment laut Langnese‑Tafel — Verfügbarkeit kann je nach Tag variieren.</div>
-            </div>
-          </div>
-          <div class="about-img">
-            <img src="assets/photos/eis.jpg" alt="Langnese Eistafel mit Sprungturm im Hintergrund" style="height: 540px;">
-          </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2017</div>
+          <p data-i18n="geschichte.timeline.2017">"Attention Is All You Need" (Vaswani et al.) introduces the transformer — the foundation for GPT, BERT, and all modern LLMs.</p>
         </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ORIGINAL MENU PHOTOS -->
-  <section style="background: var(--paper); padding-top: 64px; padding-bottom: 80px;">
-    <div class="section-inner">
-      <div class="section-eyebrow">Originalkarte</div>
-      <h2 class="section-title">Surfbretter am <em>Kiosk</em></h2>
-      <p class="section-lead">So hängt die Karte tatsächlich am Strandbad: drei Surfbretter, handgeschrieben, jede Saison neu.</p>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 24px;">
-        <figure style="border-radius: 4px; overflow: hidden; box-shadow: 0 8px 32px rgba(12,31,42,0.10);">
-          <img src="assets/photos/sommerkarte-poster.jpg" alt="Sommerkarte Strandbad Utting auf Surfbrettern">
-        </figure>
-        <figure style="border-radius: 4px; overflow: hidden; box-shadow: 0 8px 32px rgba(12,31,42,0.10);">
-          <img src="assets/photos/sommerkarte.jpg" alt="Sommerkarte Detailaufnahme">
-        </figure>
+        <div class="timeline-item">
+          <div class="timeline-year">2022–present</div>
+          <p data-i18n="geschichte.timeline.2022">Large language models (ChatGPT, Claude, Llama) make generative AI part of everyday life. In parallel: the EU AI Act (2024) establishes the first comprehensive legal framework.</p>
+        </div>
       </div>
     </div>
-  </section>
 
-  <!-- CTA -->
-  <div class="cta-banner">
-    <h3>Hunger? Durst? See?</h3>
-    <p>Bei gutem Wetter ist die Küche bis 22 Uhr für Sie da — der Biergarten oft länger.</p>
-    <div class="cta-btns">
-      <a class="btn btn-white" onclick="showPage('kontakt')">Anfahrt &amp; Reservierung</a>
-      <a class="btn btn-ghost" onclick="showPage('strandbad')">Strandbad ansehen</a>
+    <div class="note" data-i18n="geschichte.note" data-i18n-html><strong>AI winter:</strong> Periods of reduced research funding (approx. 1974–1980 and 1987–1993) arose because promised advances failed to materialize. Today's systems are based on mathematically grounded deep learning with measurable benchmark successes — a qualitatively different state of affairs.</div>
+  </div>
+</section>
+
+<!-- 02: FUNCTIONS -->
+<section id="funktionen">
+  <div class="section-inner">
+    <div class="section-eyebrow" data-i18n="funktionen.eyebrow">Chapter 02</div>
+    <h2 class="section-title" data-i18n="funktionen.title" data-i18n-html>Functions &amp; <em>Neurons</em></h2>
+    <p class="section-lead" data-i18n="funktionen.lead">A neural network is fundamentally a composite mathematical function — input is transformed through weighted connections and nonlinear activations.</p>
+
+    <div class="content-block">
+      <h3 data-i18n="funktionen.neuron.heading">The Artificial Neuron</h3>
+      <p data-i18n="funktionen.neuron.intro">A single neuron computes a weighted sum of inputs and applies an activation function:</p>
+      <div class="formula">
+        <span class="formula-label" data-i18n="funktionen.neuron.formula_label">Neuron Output</span>
+        z = Σ<sub>i</sub> (w<sub>i</sub> · x<sub>i</sub>) + b<br>
+        a = σ(z)
+      </div>
+      <p data-i18n="funktionen.neuron.explain" data-i18n-html>Here, <strong>x<sub>i</sub></strong> are the input values, <strong>w<sub>i</sub></strong> the trainable weights, <strong>b</strong> the bias term, and <strong>σ</strong> the activation function. The bias shifts the decision boundary and allows the neuron to fire even with zero inputs.</p>
+
+      <h4 data-i18n="funktionen.activation.heading">Activation Functions</h4>
+      <p data-i18n="funktionen.activation.intro">Without nonlinear activations, a multilayer network would be only a linear transformation — regardless of how many layers. Nonlinearity enables learning complex patterns.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th data-i18n="funktionen.table.activation.th.function">Function</th>
+            <th data-i18n="funktionen.table.activation.th.formula">Formula</th>
+            <th data-i18n="funktionen.table.activation.th.property">Property</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ReLU</td>
+            <td>σ(z) = max(0, z)</td>
+            <td data-i18n="funktionen.table.activation.relu.property">Standard in hidden layers; partially mitigates the vanishing gradient problem</td>
+          </tr>
+          <tr>
+            <td>Sigmoid</td>
+            <td>σ(z) = 1 / (1 + e<sup>−z</sup>)</td>
+            <td data-i18n="funktionen.table.activation.sigmoid.property">Output in (0, 1); typical for binary classification</td>
+          </tr>
+          <tr>
+            <td>Tanh</td>
+            <td>σ(z) = (e<sup>z</sup> − e<sup>−z</sup>) / (e<sup>z</sup> + e<sup>−z</sup>)</td>
+            <td data-i18n="funktionen.table.activation.tanh.property">Output in (−1, 1); centered around zero</td>
+          </tr>
+          <tr>
+            <td>Softmax</td>
+            <td>σ(z<sub>i</sub>) = e<sup>z<sub>i</sub></sup> / Σ<sub>j</sub> e<sup>z<sub>j</sub></sup></td>
+            <td data-i18n="funktionen.table.activation.softmax.property">Multi-class output; probabilities sum to 1</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+
+    <div class="content-block">
+      <h3 data-i18n="funktionen.mlp.heading">Multilayer Perceptron (MLP)</h3>
+      <p data-i18n="funktionen.mlp.intro">An MLP consists of an input layer, one or more hidden layers, and an output layer. Each layer transforms the activations of the previous one:</p>
+      <div class="formula">
+        <span class="formula-label" data-i18n="funktionen.mlp.formula_label">Forward Pass (3 Layers)</span>
+        h<sup>(1)</sup> = σ(W<sup>(1)</sup> · x + b<sup>(1)</sup>)<br>
+        h<sup>(2)</sup> = σ(W<sup>(2)</sup> · h<sup>(1)</sup> + b<sup>(2)</sup>)<br>
+        ŷ = σ(W<sup>(3)</sup> · h<sup>(2)</sup> + b<sup>(3)</sup>)
+      </div>
+      <p data-i18n="funktionen.mlp.uat">The Universal Approximation Theorem states that an MLP with at least one hidden layer and enough neurons can approximate any continuous function arbitrarily closely — provided a suitable activation function is used.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="card-tag" data-i18n="funktionen.card.params.tag">Parameters</div>
+        <h4 data-i18n="funktionen.card.params.title">Weights &amp; Biases</h4>
+        <p data-i18n="funktionen.card.params.desc">The trainable parameters of a network. A network with 100→50 neurons has 100×50 + 50 = 5,050 weights plus 50 biases in that layer alone.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-tag" data-i18n="funktionen.card.hyper.tag">Hyperparameters</div>
+        <h4 data-i18n="funktionen.card.hyper.title">Learning Rate, Batch Size</h4>
+        <p data-i18n="funktionen.card.hyper.desc">Values set before training that are not learned through gradient descent. They control how fast and how stably the model learns.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-tag" data-i18n="funktionen.card.forward.tag">Forward Pass</div>
+        <h4 data-i18n="funktionen.card.forward.title">Forward Computation</h4>
+        <p data-i18n="funktionen.card.forward.desc">The pass of input data through all layers to the prediction ŷ. The basis for every loss calculation and every backpropagation step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03: LOSS -->
+<section id="loss" class="section-dark">
+  <div class="section-inner">
+    <div class="section-eyebrow" data-i18n="loss.eyebrow">Chapter 03</div>
+    <h2 class="section-title" data-i18n="loss.title" data-i18n-html>Loss <em>Functions</em></h2>
+    <p class="section-lead" data-i18n="loss.lead">The loss function measures how far the model prediction is from the true value. It is the optimization objective — the network learns by minimizing the loss.</p>
+
+    <div class="content-block">
+      <h3 style="color: var(--white);" data-i18n="loss.l2.heading">L2 Loss (Mean Squared Error, MSE)</h3>
+      <p data-i18n="loss.l2.intro">L2 loss computes the quadratic mean of deviations. It penalizes large errors disproportionately and is differentiable — ideal for gradient descent.</p>
+      <div class="formula">
+        <span class="formula-label" data-i18n="loss.l2.formula_label">L2 Loss / MSE</span>
+        L<sub>MSE</sub> = (1/n) · Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> − ŷ<sub>i</sub>)<sup>2</sup>
+      </div>
+      <p data-i18n="loss.l2.properties" data-i18n-html><strong>Properties:</strong> Smooth, convex landscape for linear models. Gradient: ∂L/∂ŷ<sub>i</sub> = −2/n · (y<sub>i</sub> − ŷ<sub>i</sub>). Sensitive to outliers because errors are squared. Standard for regression tasks.</p>
+
+      <h3 style="color: var(--white); margin-top: 40px;" data-i18n="loss.l1.heading">L1 Loss (Mean Absolute Error, MAE)</h3>
+      <p data-i18n="loss.l1.intro">L1 loss measures the absolute mean of deviations. It is more robust to outliers than MSE.</p>
+      <div class="formula">
+        <span class="formula-label" data-i18n="loss.l1.formula_label">L1 Loss / MAE</span>
+        L<sub>MAE</sub> = (1/n) · Σ<sub>i=1</sub><sup>n</sup> |y<sub>i</sub> − ŷ<sub>i</sub>|
+      </div>
+      <p data-i18n="loss.l1.properties" data-i18n-html><strong>Properties:</strong> Not differentiable everywhere (at ŷ<sub>i</sub> = y<sub>i</sub>), but optimizable in practice without issue. Gradient is constant (±1/n), independent of error magnitude — less sensitive to extreme values.</p>
+    </div>
+
+    <div class="two-col" style="margin-top: 32px;">
+      <div class="content-block">
+        <h3 style="color: var(--white);" data-i18n="loss.reg.heading">L1 vs. L2 — Regularization</h3>
+        <p data-i18n="loss.reg.intro">Loss functions are also used to regularize weights and prevent overfitting:</p>
+        <div class="formula">
+          <span class="formula-label" data-i18n="loss.reg.l2_label">L2 Regularization (Ridge)</span>
+          L<sub>total</sub> = L<sub>data</sub> + λ · Σ w<sub>j</sub><sup>2</sup>
+        </div>
+        <div class="formula">
+          <span class="formula-label" data-i18n="loss.reg.l1_label">L1 Regularization (Lasso)</span>
+          L<sub>total</sub> = L<sub>data</sub> + λ · Σ |w<sub>j</sub>|
+        </div>
+        <p data-i18n="loss.reg.explain" data-i18n-html><strong>Lasso (L1)</strong> drives unimportant weights exactly to zero — feature selection. <strong>Ridge (L2)</strong> shrinks weights uniformly but retains all features. <strong>ElasticNet</strong> combines both: λ₁·Σ|w| + λ₂·Σw².</p>
+      </div>
+      <div class="content-block">
+        <h3 style="color: var(--white);" data-i18n="loss.other.heading">Other Loss Functions</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="loss.table.other.th.loss">Loss</th>
+              <th data-i18n="loss.table.other.th.application">Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cross-Entropy</td>
+              <td data-i18n="loss.table.other.cross_entropy">Multi-class classification; measures divergence between true and predicted probability distributions</td>
+            </tr>
+            <tr>
+              <td>Binary Cross-Entropy</td>
+              <td data-i18n="loss.table.other.binary_cross_entropy">Binary classification (e.g., spam detection)</td>
+            </tr>
+            <tr>
+              <td>Huber Loss</td>
+              <td data-i18n="loss.table.other.huber">Combination of L1 and L2; robust to outliers but differentiable everywhere</td>
+            </tr>
+            <tr>
+              <td>Hinge Loss</td>
+              <td data-i18n="loss.table.other.hinge">Support vector machines; maximizes the margin between classes</td>
+            </tr>
+            <tr>
+              <td>Pinball / Quantile Loss</td>
+              <td data-i18n="loss.table.other.pinball">Probabilistic forecasts; estimates specific quantiles of the target distribution</td>
+            </tr>
+            <tr>
+              <td>Reconstruction Error</td>
+              <td data-i18n="loss.table.other.reconstruction">Autoencoder/VAE: MSE or BCE between input and reconstruction</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="note" style="background: rgba(212,151,68,0.12); border-color: var(--sun-light); color: rgba(255,255,255,0.75);" data-i18n="loss.note" data-i18n-html>
+      <strong style="color: var(--white);">Cross-Entropy for Classification:</strong> L = −Σ<sub>i</sub> y<sub>i</sub> · log(ŷ<sub>i</sub>), where y<sub>i</sub> is the one-hot encoded true class and ŷ<sub>i</sub> is the predicted probability. It strongly penalizes confident wrong predictions.
+    </div>
+  </div>
+</section>
+
+<!-- 04: BACKPROP -->
+<section id="backprop" class="section-alt">
+  <div class="section-inner">
+    <div class="section-eyebrow" data-i18n="backprop.eyebrow">Chapter 04</div>
+    <h2 class="section-title" data-i18n="backprop.title" data-i18n-html>Back<em>propagation</em></h2>
+    <p class="section-lead" data-i18n="backprop.lead">Backpropagation is the algorithm by which neural networks learn. It efficiently computes how each parameter affects the total error — using the chain rule of differential calculus.</p>
+
+    <div class="content-block">
+      <h3 data-i18n="backprop.principle.heading">The Principle</h3>
+      <p data-i18n="backprop.principle.intro">Training follows a cycle of four steps:</p>
+      <ol>
+        <li data-i18n="backprop.principle.step1" data-i18n-html><strong>Forward Pass:</strong> Input data flows through the network; prediction ŷ is computed.</li>
+        <li data-i18n="backprop.principle.step2" data-i18n-html><strong>Loss Calculation:</strong> The error L(y, ŷ) between prediction and ground truth is determined.</li>
+        <li data-i18n="backprop.principle.step3" data-i18n-html><strong>Backward Pass (Backpropagation):</strong> The gradient ∂L/∂w is propagated backward through the network for each parameter.</li>
+        <li data-i18n="backprop.principle.step4" data-i18n-html><strong>Parameter Update:</strong> Weights are adjusted in the direction of the negative gradient.</li>
+      </ol>
+    </div>
+
+    <div class="content-block">
+      <h3 data-i18n="backprop.chain.heading">The Chain Rule</h3>
+      <p data-i18n="backprop.chain.intro">Backpropagation applies the chain rule. For a weight w in layer l that affects the loss through subsequent layers:</p>
+      <div class="formula">
+        <span class="formula-label" data-i18n="backprop.chain.formula_label">Chain Rule</span>
+        ∂L/∂w<sup>(l)</sup> = ∂L/∂a<sup>(l)</sup> · ∂a<sup>(l)</sup>/∂z<sup>(l)</sup> · ∂z<sup>(l)</sup>/∂w<sup>(l)</sup>
+      </div>
+      <p data-i18n="backprop.chain.explain">The gradient is propagated layer by layer from output to input. Each layer uses the gradient of the subsequent layer and multiplies it by the local derivative — making the computation efficient (O(n) instead of O(n²) for n parameters).</p>
+    </div>
+
+    <div class="content-block">
+      <h3 data-i18n="backprop.gd.heading">Gradient Descent</h3>
+      <p data-i18n="backprop.gd.intro">Parameters are updated iteratively:</p>
+      <div class="formula">
+        <span class="formula-label" data-i18n="backprop.gd.formula_label">Gradient Descent</span>
+        w<sub>neu</sub> = w<sub>alt</sub> − η · ∂L/∂w
+      </div>
+      <p data-i18n="backprop.gd.explain" data-i18n-html><strong>η</strong> is the learning rate. Too large: training diverges. Too small: training is extremely slow. Variants:</p>
+      <ul>
+        <li data-i18n="backprop.gd.batch" data-i18n-html><strong>Batch Gradient Descent:</strong> Gradient over the entire dataset — stable, but slow.</li>
+        <li data-i18n="backprop.gd.sgd" data-i18n-html><strong>Stochastic Gradient Descent (SGD):</strong> One sample per update — fast, but noisy.</li>
+        <li data-i18n="backprop.gd.minibatch" data-i18n-html><strong>Mini-Batch:</strong> Compromise; typically 32–256 samples per batch.</li>
+      </ul>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="card-tag" data-i18n="backprop.card.vanishing.tag">Problem</div>
+        <h4 data-i18n="backprop.card.vanishing.title">Vanishing Gradient</h4>
+        <p data-i18n="backprop.card.vanishing.desc">In deep networks with sigmoid/tanh, gradients shrink exponentially in early layers. ReLU, ResNet skip connections, and batch normalization mitigate this problem.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-tag" data-i18n="backprop.card.exploding.tag">Problem</div>
+        <h4 data-i18n="backprop.card.exploding.title">Exploding Gradient</h4>
+        <p data-i18n="backprop.card.exploding.desc">Gradients grow uncontrollably and destabilize training. Solution: gradient clipping — gradients are capped at a maximum value.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-tag" data-i18n="backprop.card.history.tag">Historical</div>
+        <h4 data-i18n="backprop.card.history.title">1986 — The Breakthrough</h4>
+        <p data-i18n="backprop.card.history.desc">Rumelhart, Hinton, and Williams showed that backpropagation makes multilayer networks trainable — and thereby solves the XOR problem that the simple perceptron could not handle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05: TRAINING -->
+<section id="training">
+  <div class="section-inner">
+    <div class="section-eyebrow" data-i18n="training.eyebrow">Chapter 05</div>
+    <h2 class="section-title" data-i18n="training.title" data-i18n-html>Training &amp; <em>Optimization</em></h2>
+    <p class="section-lead" data-i18n="training.lead">A trained model does not emerge from a single gradient step, but from carefully coordinated optimizers, regularization, and validation strategies.</p>
+
+    <div class="content-block">
+      <h3 data-i18n="training.optimizers.heading">Optimizers</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th data-i18n="training.table.optimizers.th.optimizer">Optimizer</th>
+            <th data-i18n="training.table.optimizers.th.principle">Principle</th>
+            <th data-i18n="training.table.optimizers.th.property">Property</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SGD</td>
+            <td>w ← w − η·∇L</td>
+            <td data-i18n="training.table.optimizers.sgd.property">Simple; more stable with momentum (v ← βv + ∇L)</td>
+          </tr>
+          <tr>
+            <td>Adam</td>
+            <td data-i18n="training.table.optimizers.adam.principle">Adaptive learning rates per parameter; combines momentum and RMSprop</td>
+            <td data-i18n="training.table.optimizers.adam.property">De facto standard; robust default choice for most tasks</td>
+          </tr>
+          <tr>
+            <td>AdamW</td>
+            <td data-i18n="training.table.optimizers.adamw.principle">Adam with correct weight decay implementation</td>
+            <td data-i18n="training.table.optimizers.adamw.property">Standard for transformer training and fine-tuning</td>
+          </tr>
+          <tr>
+            <td>RMSprop</td>
+            <td data-i18n="training.table.optimizers.rmsprop.principle">Scales learning rate by running average of squared gradients</td>
+            <td data-i18n="training.table.optimizers.rmsprop.property">Good for non-stationary objectives and RNNs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div class="content-block">
+        <h3 data-i18n="training.reg.heading">Regularization</h3>
+        <h4 data-i18n="training.reg.dropout.title">Dropout</h4>
+        <p data-i18n="training.reg.dropout.desc">During training, neurons are randomly deactivated (with probability p). The network cannot rely on individual neurons and learns more robust representations — an implicit ensemble effect.</p>
+        <h4 data-i18n="training.reg.batchnorm.title">Batch Normalization</h4>
+        <p data-i18n="training.reg.batchnorm.desc">Normalizes activations per mini-batch to mean 0 and variance 1. Reduces internal covariate shift, stabilizes training, and enables higher learning rates.</p>
+        <h4 data-i18n="training.reg.earlystop.title">Early Stopping</h4>
+        <p data-i18n="training.reg.earlystop.desc">Training is stopped when validation loss no longer decreases — prevents overfitting before the model memorizes the training data.</p>
+      </div>
+      <div class="content-block">
+        <h3 data-i18n="training.hyper.heading">Hyperparameter Optimization</h3>
+        <p data-i18n="training.hyper.intro">Learning rate, batch size, network architecture, and regularization strength are typically determined through validation or systematic search:</p>
+        <ul>
+          <li data-i18n="training.hyper.grid" data-i18n-html><strong>Grid Search / Random Search:</strong> Systematic or random exploration of combinations</li>
+          <li data-i18n="training.hyper.bayesian" data-i18n-html><strong>Bayesian Optimization (Optuna):</strong> Models the loss landscape and intelligently selects promising points</li>
+          <li data-i18n="training.hyper.kfold" data-i18n-html><strong>K-Fold Cross-Validation:</strong> Data split into k parts; training on k−1, validation on 1 — robust estimate of generalization</li>
+          <li data-i18n="training.hyper.timeseries" data-i18n-html><strong>TimeSeriesSplit:</strong> For time series; respects temporal order, no data leakage</li>
+        </ul>
+        <h4 data-i18n="training.transfer.title">Transfer Learning &amp; Fine-Tuning</h4>
+        <p data-i18n="training.transfer.desc">A pretrained model is adapted to a new task. Early layers are often frozen (layer freezing); only the final layers or the entire network with a small learning rate are further trained.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06: ARCHITECTURES -->
+<section id="architekturen" class="section-band">
+  <div class="section-inner">
+    <div class="section-eyebrow" data-i18n="architekturen.eyebrow">Chapter 06</div>
+    <h2 class="section-title" data-i18n="architekturen.title" data-i18n-html>Neural <em>Architectures</em></h2>
+    <p class="section-lead" data-i18n="architekturen.lead">Different problem classes require different architectures. The choice of structure is often more decisive than the choice of optimizer.</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="card-tag" data-i18n="architekturen.card.mlp.tag">Feedforward</div>
+        <h4 data-i18n="architekturen.card.mlp.title">MLP</h4>
+        <p data-i18n="architekturen.card.mlp.desc">Multilayer perceptron for tabular data and simple patterns. Foundation for many applications — e.g., protein stability prediction with 100→50 hidden units.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-tag" data-i18n="architekturen.card.cnn.tag">Images</div>
+        <h4 data-i18n="architekturen.card.cnn.title">CNN</h4>
+        <p data-i18n="architekturen.card.cnn.desc">Convolutional neural networks use local filters (kernels) that slide across the image. Pooling reduces dimensionality. ResNet adds skip connections to train very deep networks.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-tag" data-i18n="architekturen.card.lstm.tag">Sequences</div>
+        <h4 data-i18n="architekturen.card.lstm.title">LSTM / GRU</h4>
+        <p data-i18n="architekturen.card.lstm.desc">Long short-term memory stores information over long sequences through gating mechanisms (forget, input, output gate). Foundation for early language and time series models.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-tag" data-i18n="architekturen.card.transformer.tag">Attention</div>
+        <h4 data-i18n="architekturen.card.transformer.title">Transformer</h4>
+        <p data-i18n="architekturen.card.transformer.desc">Self-attention computes weighted relationships between all positions in parallel. Multi-head attention, positional encoding, encoder-decoder — foundation for GPT, BERT, Vision Transformer.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-tag" data-i18n="architekturen.card.timeseries.tag">Time Series</div>
+        <h4 data-i18n="architekturen.card.timeseries.title">TFT, Informer, N-BEATS</h4>
+        <p data-i18n="architekturen.card.timeseries.desc">Temporal Fusion Transformer: static, past, and future covariates. Informer: ProbSparse attention for long sequences. N-BEATS: interpretable trend/seasonality decomposition.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-tag" data-i18n="architekturen.card.anomaly.tag">Anomaly</div>
+        <h4 data-i18n="architekturen.card.anomaly.title">Autoencoder / VAE</h4>
+        <p data-i18n="architekturen.card.anomaly.desc">Compress inputs into a latent space and reconstruct them. High reconstruction error signals anomalies. TranAD, USAD extend this for multivariate time series.</p>
+      </div>
+    </div>
+
+    <div class="content-block" style="margin-top: 48px;">
+      <h3 style="color: var(--white);" data-i18n="architekturen.attention.heading">Transformer — Self-Attention in Detail</h3>
+      <p data-i18n="architekturen.attention.intro">The attention computation (Vaswani et al., 2017) uses Query (Q), Key (K), and Value (V) matrices:</p>
+      <div class="formula">
+        <span class="formula-label" data-i18n="architekturen.attention.formula_label">Scaled Dot-Product Attention</span>
+        Attention(Q, K, V) = softmax(Q · K<sup>T</sup> / √d<sub>k</sub>) · V
+      </div>
+      <p data-i18n="architekturen.attention.explain" data-i18n-html>The scaling factor √d<sub>k</sub> prevents dot products from becoming too large at high dimensions and pushing softmax into regions with extremely small gradients. Multi-head attention performs this computation in parallel across multiple "heads" and concatenates the results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07: EVALUATION -->
+<section id="evaluation" class="section-alt">
+  <div class="section-inner">
+    <div class="section-eyebrow" data-i18n="evaluation.eyebrow">Chapter 07</div>
+    <h2 class="section-title" data-i18n="evaluation.title" data-i18n-html>Evaluation &amp; <em>Metrics</em></h2>
+    <p class="section-lead" data-i18n="evaluation.lead">A model is only as good as its measurement. The choice of metric must match the task — MSE and accuracy alone rarely tell the whole story.</p>
+
+    <div class="two-col">
+      <div class="content-block">
+        <h3 data-i18n="evaluation.regression.heading">Regression Metrics</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="evaluation.table.regression.th.metric">Metric</th>
+              <th data-i18n="evaluation.table.regression.th.meaning">Formula / Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>MSE / RMSE</td><td data-i18n="evaluation.table.regression.mse">Squared / root mean squared error; same unit as target variable (RMSE)</td></tr>
+            <tr><td>MAE</td><td data-i18n="evaluation.table.regression.mae">Mean absolute error; robust to outliers</td></tr>
+            <tr><td>MAPE</td><td data-i18n="evaluation.table.regression.mape">Mean absolute percentage error; relative, but unstable when y ≈ 0</td></tr>
+            <tr><td>R²</td><td data-i18n="evaluation.table.regression.r2">Coefficient of determination; proportion of explained variance (1 = perfect, 0 = baseline, negative = worse than mean)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="content-block">
+        <h3 data-i18n="evaluation.classification.heading">Classification Metrics</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="evaluation.table.classification.th.metric">Metric</th>
+              <th data-i18n="evaluation.table.classification.th.meaning">Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Accuracy</td><td data-i18n="evaluation.table.classification.accuracy">Proportion of correct predictions — misleading with imbalanced classes</td></tr>
+            <tr><td>Precision / Recall</td><td data-i18n="evaluation.table.classification.precision_recall">Precision: TP/(TP+FP); Recall: TP/(TP+FN)</td></tr>
+            <tr><td>F1-Score</td><td data-i18n="evaluation.table.classification.f1">Harmonic mean of precision and recall</td></tr>
+            <tr><td>AUC-ROC</td><td data-i18n="evaluation.table.classification.auc">Area under the ROC curve; class-agnostic separability</td></tr>
+            <tr><td>Confusion Matrix</td><td data-i18n="evaluation.table.classification.confusion">Complete overview of TP, TN, FP, FN</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <h3 data-i18n="evaluation.validation.heading">Validation &amp; Error Analysis</h3>
+      <p data-i18n="evaluation.validation.desc">Residual analysis checks whether errors are systematic (bias) or randomly distributed. Permutation importance measures how much performance drops when a feature is randomly permuted. For time series, TimeSeriesSplit is mandatory — random splitting would leak future information into the past.</p>
+      <div class="note" data-i18n="evaluation.validation.note" data-i18n-html>
+        <strong>Generalization vs. Overfitting:</strong> A model that perfectly memorizes training data (train loss → 0) can fail on unseen data. The gap between training and validation loss is the most important warning signal.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08: MODERN AI -->
+<section id="moderne-ki">
+  <div class="section-inner">
+    <div class="section-eyebrow" data-i18n="moderne.eyebrow">Chapter 08</div>
+    <h2 class="section-title" data-i18n="moderne.title" data-i18n-html>Modern <em>AI</em></h2>
+    <p class="section-lead" data-i18n="moderne.lead">The current generation is based on large pretrained models adapted to specific tasks through fine-tuning, prompting, or retrieval-augmented generation.</p>
+
+    <div class="content-block">
+      <h3 data-i18n="moderne.llm.heading">Large Language Models (LLMs)</h3>
+      <p data-i18n="moderne.llm.intro">LLMs such as GPT, Llama, or Claude are transformer decoders pretrained on billions of text tokens. They learn statistical patterns of language and can generate, summarize, translate, and write code. Training typically occurs in two phases:</p>
+      <ul>
+        <li data-i18n="moderne.llm.pretraining" data-i18n-html><strong>Pre-Training:</strong> Self-supervised learning on large text corpora (next-token prediction)</li>
+        <li data-i18n="moderne.llm.alignment" data-i18n-html><strong>Alignment:</strong> Fine-tuning with RLHF (reinforcement learning from human feedback) or direct preference optimization (DPO)</li>
+      </ul>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="card-tag" data-i18n="moderne.card.rag.tag">RAG</div>
+        <h4 data-i18n="moderne.card.rag.title">Retrieval-Augmented Generation</h4>
+        <p data-i18n="moderne.card.rag.desc">External documents are retrieved via embedding search and inserted as context into the prompt. Reduces hallucinations and enables current knowledge without retraining.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-tag" data-i18n="moderne.card.embeddings.tag">Embeddings</div>
+        <h4 data-i18n="moderne.card.embeddings.title">Vector Representations</h4>
+        <p data-i18n="moderne.card.embeddings.desc">Texts, images, or proteins are mapped into dense vector spaces. Semantically similar content lies close together — the basis for search, clustering, and RAG.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-tag" data-i18n="moderne.card.onprem.tag">On-Premises</div>
+        <h4 data-i18n="moderne.card.onprem.title">Local Inference</h4>
+        <p data-i18n="moderne.card.onprem.desc">Quantized models (GGUF via llama.cpp) enable AI inference on your own hardware without cloud dependency — relevant for data privacy and governance.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-tag" data-i18n="moderne.card.ssm.tag">State Space</div>
+        <h4 data-i18n="moderne.card.ssm.title">Mamba / SSM</h4>
+        <p data-i18n="moderne.card.ssm.desc">State space models scale linearly with sequence length instead of quadratically like attention. Alternative architecture for long contexts with lower memory requirements.</p>
+      </div>
+    </div>
+
+    <div class="content-block" style="margin-top: 40px;">
+      <h3 data-i18n="moderne.application.heading">From Theory to Application</h3>
+      <p data-i18n="moderne.application.desc">A typical production ML workflow includes: data collection (e.g., InfluxDB for time series) → preprocessing (normalization, imputation, feature engineering) → training (PyTorch, Lightning) → serialization (.pth, scaler via Joblib) → deployment (Grafana, API) → monitoring (TensorBoard, Prometheus). The theoretical concepts — loss, backprop, regularization — are present in every one of these steps.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h3 data-i18n="cta.title">Deploy AI Responsibly</h3>
+  <p data-i18n="cta.desc">Technical understanding is the foundation — governance, transparency, and human oversight are prerequisites for trustworthy AI systems in the enterprise.</p>
+  <div class="cta-btns">
+    <a class="btn btn-white" href="governance.html" data-i18n="cta.btn_governance">AI Governance &amp; EU AI Act</a>
+    <a class="btn btn-ghost" href="#inhalt" data-i18n="cta.btn_toc">Back to Table of Contents</a>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════
-     PAGE: GESCHICHTE
-     ═══════════════════════════════════════ -->
-<div class="page" id="page-geschichte">
-  <div class="page-hero">
-    <img src="assets/yd/yd02-evening.jpg" alt="Strandbad Utting bei Abendlicht">
-    <div class="page-hero-overlay"></div>
-    <div class="page-hero-content">
-      <div class="page-hero-eyebrow">Geschichte · Tradition · Neustart</div>
-      <h1 class="page-hero-title">Fast 100&nbsp;<em>Jahre</em></h1>
-    </div>
-  </div>
-
-  <section>
-    <div class="section-inner">
-      <div class="about-grid">
-        <div class="about-img">
-          <img src="assets/photos/lake-tree.jpg" alt="Alter Baum im Strandbad Utting">
-          <div class="about-img-badge">
-            <div class="year">2029</div>
-            <div class="year-label">100‑jähriges Jubiläum</div>
-          </div>
-        </div>
-        <div class="about-text">
-          <div class="section-eyebrow">Sommerinstitut am Ammersee</div>
-          <h2 class="section-title">Tradition <em>schützen</em>, Leichtigkeit <em>halten</em></h2>
-          <p>Das Strandbad Utting ist seit fast einem Jahrhundert mit dem Ort verwurzelt. Eine kleine Bucht, ein langes Holzdeck, der unverwechselbare Sprungturm — Generationen aus Utting und vom ganzen See haben hier ihre Sommer verbracht.</p>
-          <p>Teile des Ensembles sind <strong>denkmalgeschützt</strong>. Die jüngsten Investitionen in Küche und Gastronomie zielen auf besseren Betrieb, ohne den Charakter zu verwässern.</p>
-          <p>2029 wird das Strandbad <strong>100 Jahre alt</strong>. Bis dahin schreibt das Team rund um Pächter Miene Gruber das nächste Kapitel.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="background: var(--white);">
-    <div class="section-inner">
-      <div class="section-eyebrow">Neustart 2025</div>
-      <h2 class="section-title">Frische Küche, <em>klare Atmosphäre</em></h2>
-      <p class="section-lead">Mit dem Pächter­wechsel 2025 wurde die Gastronomie technisch und konzeptionell modernisiert: das „Blaue Haus&#39;&#39; entkernt, neue Elektrik, Hochwasserschutz, eine neue Küche als Herzstück. Ziel: Saisonstart zum 1. Mai, Biergarten als bleibender Treffpunkt — nicht nur als Nebenangebot.</p>
-
-      <div class="info-grid">
-        <div class="info-card">
-          <h4>Pächter Miene Gruber</h4>
-          <p>Martin „Miene&#39;&#39; Gruber führt das Strandbad seit der Saison 2025. Pachtvertrag über zehn Saisons, perspektivisch sogar mit eingeschränktem Winterbetrieb gedacht.</p>
-        </div>
-        <div class="info-card">
-          <h4>Erneuerte Küche</h4>
-          <p>Das Gastronomie­gebäude wurde umfangreich modernisiert — vom Innenausbau über die Elektrik bis zum Hochwasserschutz. Die neue Küche ist seit Saison­beginn das Herzstück.</p>
-        </div>
-        <div class="info-card">
-          <h4>Biergarten als Konzept</h4>
-          <p>Rund 100 Plätze, Außenbereich unter alten Bäumen, lange Sommer­abende. Der Biergarten ist nicht „Beiwerk zum Bad&#39;&#39; — er ist ein eigener Ort.</p>
-        </div>
-        <div class="info-card">
-          <h4>Sprungturm bleibt Marke</h4>
-          <p>Der 10‑Meter‑Turm ist Wahrzeichen und wird weiterhin als das gepflegt: das Stück Utting, das man vom Schiff aus erkennt.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band-section">
-    <div class="section-inner">
-      <div class="band-grid">
-        <img src="assets/yd/yd11-crowd-water.jpg" alt="Menschen am Wasser im Strandbad Utting">
-        <div>
-          <div class="section-eyebrow">Mehr als ein Bad</div>
-          <h2 class="section-title">Ammersee­gefühl, ehrlich <em>und nah</em></h2>
-          <p>Die Spannung zwischen „Strandbad mit Gastronomie&#39;&#39; und „Gastronomie mit Strandbad&#39;&#39; ist hier alt. Wir lösen sie nicht durch eine Marketing­geschichte, sondern durch das Tun: Bad, Turm, Biergarten, Küche und Kaffeebar — alles unter einem Dach, alles am See.</p>
-          <p>Wer einmal hier war, kommt meistens wieder. Das ist das ganze Konzept.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="cta-banner">
-    <h3>Vorbeischauen lohnt sich</h3>
-    <p>Bei gutem Wetter geöffnet — Saison 2026 ab 1. Mai.</p>
-    <div class="cta-btns">
-      <a class="btn btn-white" onclick="showPage('kontakt')">Anfahrt &amp; Kontakt</a>
-      <a class="btn btn-ghost" onclick="showPage('sommerkarte')">Sommerkarte</a>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════
-     PAGE: KONTAKT
-     ═══════════════════════════════════════ -->
-<div class="page" id="page-kontakt">
-  <div class="page-hero">
-    <img src="assets/photos/seating-night.jpg" alt="Strandbad Utting Sitzplätze bei Nacht">
-    <div class="page-hero-overlay"></div>
-    <div class="page-hero-content">
-      <div class="page-hero-eyebrow">Anfahrt · Kontakt · Karte</div>
-      <h1 class="page-hero-title">So <em>finden Sie uns</em></h1>
-    </div>
-  </div>
-
-  <section>
-    <div class="section-inner">
-      <div class="kontakt-grid">
-        <div class="kontakt-info">
-          <div class="section-eyebrow">Direkt am See</div>
-          <h2 class="section-title">Strandbad <em>Utting</em></h2>
-          <p style="font-size: 16px; color: var(--text-soft); line-height: 1.8; margin-bottom: 8px;">Wir liegen in der kleinen Bucht zwischen Bootshäusern und Sprungturm — vom Bahnhof Utting in 10 bis 15 Minuten zu Fuß.</p>
-
-          <div class="kontakt-item">
-            <div class="kontakt-icon">📍</div>
-            <div class="kontakt-item-text">
-              <h4>Adresse</h4>
-              <p>Seestraße 12a<br>86919 Utting am Ammersee<br>Bayern · Deutschland</p>
-            </div>
-          </div>
-          <div class="kontakt-item">
-            <div class="kontakt-icon">📞</div>
-            <div class="kontakt-item-text">
-              <h4>Telefon</h4>
-              <p><a href="tel:+4988067680">08806 / 7680</a></p>
-            </div>
-          </div>
-          <div class="kontakt-item">
-            <div class="kontakt-icon">✉️</div>
-            <div class="kontakt-item-text">
-              <h4>E‑Mail</h4>
-              <p><a href="mailto:info@strandbadutting.de">info@strandbadutting.de</a></p>
-            </div>
-          </div>
-          <div class="kontakt-item">
-            <div class="kontakt-icon">📷</div>
-            <div class="kontakt-item-text">
-              <h4>Instagram</h4>
-              <p><a href="https://www.instagram.com/strandbad_utting/" target="_blank" rel="noopener">@strandbad_utting</a></p>
-            </div>
-          </div>
-          <div class="kontakt-item">
-            <div class="kontakt-icon">🚆</div>
-            <div class="kontakt-item-text">
-              <h4>Mit der Bahn</h4>
-              <p>Bahnhof Utting (KBS München – Weilheim) · ca. 10–15 Min Fußweg zum See.</p>
-            </div>
-          </div>
-          <div class="kontakt-item">
-            <div class="kontakt-icon">🚗</div>
-            <div class="kontakt-item-text">
-              <h4>Auto &amp; Parken</h4>
-              <p>Parkplätze in Utting Richtung See — an Sommer­tagen ist es voll, frühes Kommen lohnt sich.</p>
-            </div>
-          </div>
-          <div class="kontakt-item">
-            <div class="kontakt-icon">🚲</div>
-            <div class="kontakt-item-text">
-              <h4>Mit dem Rad</h4>
-              <p>Direkt am Ammersee‑Radweg — Stellflächen am Eingang.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="contact-form">
-          <h3>Kurz schreiben</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Vorname</label>
-              <input type="text" placeholder="Vorname">
-            </div>
-            <div class="form-group">
-              <label>Nachname</label>
-              <input type="text" placeholder="Nachname">
-            </div>
-          </div>
-          <div class="form-group">
-            <label>E‑Mail</label>
-            <input type="email" placeholder="ihre@email.de">
-          </div>
-          <div class="form-group">
-            <label>Anlass</label>
-            <select>
-              <option>Allgemeine Anfrage</option>
-              <option>Tisch / Gruppe im Biergarten</option>
-              <option>Geburtstag / Feier</option>
-              <option>Saisonkarte 2026</option>
-              <option>Presse / Kooperation</option>
-              <option>Sonstiges</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Nachricht</label>
-            <textarea placeholder="Worum geht's? Wann hätten Sie es gerne?"></textarea>
-          </div>
-          <button class="btn btn-primary btn-full" onclick="this.textContent='✓ Gesendet — wir melden uns bald!'; this.disabled=true; this.style.background='var(--sea)';">
-            Nachricht senden
-          </button>
-          <p style="font-size: 12px; color: var(--text-soft); margin-top: 14px; line-height: 1.5;">Demoformular — schickt aktuell keine echte Mail. Schnellste Antwort: per Telefon oder direkt am Eingang.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="background: var(--paper); padding-top: 0;">
-    <div class="section-inner">
-      <div class="kontakt-map">
-        <iframe
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          title="Karte: Strandbad Utting, Seestraße 12a, 86919 Utting am Ammersee"
-          src="https://maps.google.com/maps?q=Strandbad+Utting+Seestra%C3%9Fe+12a+86919+Utting+am+Ammersee&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
-      </div>
-    </div>
-  </section>
-
-  <section style="background: var(--night); color: rgba(255,255,255,0.7);">
-    <div class="section-inner">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px;">
-        <div>
-          <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sun-light); margin-bottom: 12px;">Im Sommer</div>
-          <p style="font-size: 14px; line-height: 1.7;">Bei gutem Wetter (ab 15&nbsp;°C, Sonne) <strong style="color: var(--white);">täglich 10:00 – 22:00</strong>. Sprungturm mit Aufsicht, Biergarten oft länger geöffnet.</p>
-        </div>
-        <div>
-          <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sun-light); margin-bottom: 12px;">Saisonstart 2026</div>
-          <p style="font-size: 14px; line-height: 1.7;"><strong style="color: var(--white);">1. Mai 2026 — Tanz in den Mai mit Bluekilla</strong>, ab 20:00 Uhr live im Strandbad.</p>
-        </div>
-        <div>
-          <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sun-light); margin-bottom: 12px;">Schnelle Wege</div>
-          <p style="font-size: 14px; line-height: 1.7;">Telefon zu Öffnungszeiten · Instagram @strandbad_utting für Tagesstatus · Mail für längere Anfragen.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ═══════════════════════════════════════
-     FOOTER
-     ═══════════════════════════════════════ -->
+<!-- FOOTER -->
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="brand-name">Strandbad Utting</div>
-        <div class="brand-sub">Am Ammersee · Bayern</div>
-        <p>Freibad mit 10‑Meter‑Sprungturm, Liegewiese und Biergarten — direkt am Ammersee in Utting. Bei gutem Wetter täglich offen.</p>
+        <div class="brand-name" data-i18n="footer.brand_name">Artificial Intelligence</div>
+        <div class="brand-sub" data-i18n="footer.brand_sub">Fundamentals &amp; Deep Dive</div>
+        <p data-i18n="footer.brand_desc">An informative guide to the mathematical, historical, and practical foundations of AI — from neurons and loss functions to modern language models.</p>
       </div>
       <div class="footer-col">
-        <h5>Erleben</h5>
+        <h5 data-i18n="footer.col_contents">Contents</h5>
         <ul>
-          <li><a onclick="showPage('strandbad')">Strandbad &amp; Bucht</a></li>
-          <li><a onclick="showPage('strandbad'); setTimeout(()=>setTab('sprungturm'),100)">Sprungturm</a></li>
-          <li><a onclick="showPage('sommerkarte')">Sommerkarte</a></li>
-          <li><a onclick="showPage('sommerkarte'); setTimeout(()=>setTab('kaffee'),100)">Kaffeebar</a></li>
+          <li><a href="#geschichte" data-i18n="footer.link_history">History</a></li>
+          <li><a href="#funktionen" data-i18n="footer.link_functions">Functions &amp; Neurons</a></li>
+          <li><a href="#loss" data-i18n="footer.link_loss">Loss Functions</a></li>
+          <li><a href="#backprop" data-i18n="footer.link_backprop">Backpropagation</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Über uns</h5>
+        <h5 data-i18n="footer.col_deep_dive">Deep Dive</h5>
         <ul>
-          <li><a onclick="showPage('geschichte')">Geschichte</a></li>
-          <li><a onclick="showPage('geschichte')">Pächter Miene Gruber</a></li>
-          <li><a href="https://www.instagram.com/strandbad_utting/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a onclick="showPage('kontakt')">Kontakt</a></li>
+          <li><a href="#training" data-i18n="footer.link_training">Training</a></li>
+          <li><a href="#architekturen" data-i18n="footer.link_architectures">Architectures</a></li>
+          <li><a href="#evaluation" data-i18n="footer.link_evaluation">Evaluation</a></li>
+          <li><a href="#moderne-ki" data-i18n="footer.link_modern_ai">Modern AI</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Kontakt</h5>
+        <h5 data-i18n="footer.col_more">More</h5>
         <ul>
-          <li><a href="tel:+4988067680">08806 / 7680</a></li>
-          <li><a href="mailto:info@strandbadutting.de">info@strandbadutting.de</a></li>
-          <li><a onclick="showPage('kontakt')">Anfahrt</a></li>
-          <li><a>Seestraße 12a · 86919 Utting</a></li>
+          <li><a href="governance.html" data-i18n="footer.link_governance">AI Governance</a></li>
+          <li><a href="#inhalt" data-i18n="footer.link_toc">Table of Contents</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Strandbad Utting · Pächter Martin „Miene&#39;&#39; Gruber · Seestraße 12a, 86919 Utting am Ammersee</span>
+      <span data-i18n="footer.copyright">© 2026 — Informative AI Guide</span>
       <div style="display: flex; gap: 24px;">
-        <a onclick="showPage('kontakt')">Datenschutz</a>
-        <a onclick="showPage('kontakt')">Impressum</a>
+        <a href="governance.html" data-i18n="footer.bottom_governance">Governance</a>
+        <a href="index.html" data-i18n="footer.bottom_fundamentals">Fundamentals</a>
       </div>
     </div>
   </div>
 </footer>
 
+<script src="i18n.js"></script>
+<script src="app.js"></script>
 <script>
-  // ── Page navigation ──
-  function showPage(name) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    var page = document.getElementById('page-' + name);
-    if (page) page.classList.add('active');
-
-    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-    var navLink = document.getElementById('nav-' + name);
-    if (navLink) navLink.classList.add('active');
-
-    document.getElementById('mainNav').classList.remove('open');
-    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
-  }
-
-  // ── Tabs (scoped per group) ──
-  function setTab(tabId) {
-    var btn = document.querySelector('.tab-btn[onclick*="\'' + tabId + '\'"]');
-    if (!btn) return;
-    var group = btn.dataset.group;
-    document.querySelectorAll('.tab-btn[data-group="' + group + '"]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    var groupTabs = btn.closest('.page').querySelectorAll('.tab-content');
-    groupTabs.forEach(t => t.classList.remove('active'));
-    var target = document.getElementById('tab-' + tabId);
-    if (target) target.classList.add('active');
-  }
-
-  // ── Mobile nav toggle ──
   function toggleNav() {
     document.getElementById('mainNav').classList.toggle('open');
   }
 
-  // ── Nav scrolled state ──
   window.addEventListener('scroll', function () {
     var nav = document.getElementById('mainNav');
     if (window.scrollY > 60) nav.classList.add('scrolled');
     else nav.classList.remove('scrolled');
   }, { passive: true });
 
-  // ── Close mobile nav after click ──
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => document.getElementById('mainNav').classList.remove('open'));
+  document.querySelectorAll('.nav-links a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.getElementById('mainNav').classList.remove('open');
+    });
   });
 </script>
 

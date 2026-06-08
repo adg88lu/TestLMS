@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Governance &amp; EU AI Act — Fundamentals</title>
+  <meta name="description" content="AI governance, EU AI Act, risk classification, human oversight, and compliance requirements for responsible AI systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-i18n-title="gov.meta.title" data-i18n-desc="gov.meta.description">
+
+<nav id="mainNav" class="scrolled">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">AI</div>
+    <div class="nav-logo-text">
+      <span class="brand" data-i18n="nav.brand">Artificial Intelligence</span>
+      <span class="sub" data-i18n="nav.sub">Fundamentals &amp; Deep Dive</span>
+    </div>
+  </a>
+  <div class="nav-actions">
+    <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch to German">DE</button>
+    <button class="nav-burger" aria-label="Open menu" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav.fundamentals">Fundamentals</a></li>
+      <li><a href="governance.html" class="active" data-i18n="nav.governance">Governance</a></li>
+      <li><a href="index.html#inhalt" class="nav-cta" data-i18n="nav.toc">Table of Contents</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="page-hero-eyebrow" data-i18n="gov.hero.eyebrow">Governance &amp; Regulation</div>
+    <h1 class="page-hero-title" data-i18n="gov.hero.title" data-i18n-html>Operating AI <em>Responsibly</em></h1>
+  </div>
+</div>
+
+<section>
+  <div class="section-inner">
+    <div class="gov-content">
+      <p data-i18n="gov.intro">Technical understanding alone is not enough. Anyone deploying AI systems in organizations must be able to answer questions such as: Who uses which system? What data is processed? What decisions does the system make autonomously? Where does human oversight sit? What evidence exists for audits?</p>
+
+      <h3 data-i18n="gov.failure.heading">Why Governance Fails in Practice</h3>
+      <p data-i18n="gov.failure.intro">Many organizations can test AI — far fewer can govern it in ongoing operations. The problem is rarely the model itself, but the lack of operational control:</p>
+      <ul>
+        <li data-i18n="gov.failure.q1">Who used which AI system, and when?</li>
+        <li data-i18n="gov.failure.q2">What inputs and contexts did the system see?</li>
+        <li data-i18n="gov.failure.q3">What actions were triggered — and with what justification?</li>
+        <li data-i18n="gov.failure.q4">Where was human oversight planned or required?</li>
+        <li data-i18n="gov.failure.q5">What evidence exists for internal or external audits?</li>
+      </ul>
+      <p data-i18n="gov.failure.conclusion">Governance cannot live only in policies and presentations. It must be anchored in the operational layer — in logging, access control, approval processes, and documented decision paths.</p>
+
+      <h3 data-i18n="gov.euact.heading">EU AI Act — Overview</h3>
+      <p data-i18n="gov.euact.intro">Regulation (EU) 2024/1689 is the world's first comprehensive legal framework for artificial intelligence. It classifies AI systems by risk and sets corresponding obligations.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th data-i18n="gov.table.risk.th.class">Risk Class</th>
+            <th data-i18n="gov.table.risk.th.examples">Examples</th>
+            <th data-i18n="gov.table.risk.th.consequence">Consequence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="gov.table.risk.unacceptable.class">Unacceptable Risk</td>
+            <td data-i18n="gov.table.risk.unacceptable.examples">Social scoring, manipulative techniques, certain real-time biometric surveillance</td>
+            <td data-i18n="gov.table.risk.unacceptable.consequence">Prohibited</td>
+          </tr>
+          <tr>
+            <td data-i18n="gov.table.risk.high.class">High Risk</td>
+            <td data-i18n="gov.table.risk.high.examples">Medical diagnostics, creditworthiness assessment, critical infrastructure, HR decisions</td>
+            <td data-i18n="gov.table.risk.high.consequence">Strict requirements for documentation, risk management, oversight</td>
+          </tr>
+          <tr>
+            <td data-i18n="gov.table.risk.limited.class">Limited Risk</td>
+            <td data-i18n="gov.table.risk.limited.examples">Chatbots, deepfakes, emotion recognition</td>
+            <td data-i18n="gov.table.risk.limited.consequence">Transparency obligations toward users</td>
+          </tr>
+          <tr>
+            <td data-i18n="gov.table.risk.minimal.class">Minimal Risk</td>
+            <td data-i18n="gov.table.risk.minimal.examples">Spam filters, recommendation systems, most everyday applications</td>
+            <td data-i18n="gov.table.risk.minimal.consequence">Voluntary codes of conduct</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note" data-i18n="gov.euact.note" data-i18n-html>
+        <strong>Important:</strong> Whether a specific use case qualifies as high risk depends on the intended purpose and regulatory context — not every AI application is automatically high risk.
+      </div>
+
+      <h3 data-i18n="gov.timeline.heading">EU AI Act Timeline</h3>
+      <ul>
+        <li data-i18n="gov.timeline.2024" data-i18n-html><strong>1 August 2024:</strong> Regulation enters into force</li>
+        <li data-i18n="gov.timeline.2025_feb" data-i18n-html><strong>2 February 2025:</strong> First provisions apply (prohibited practices, AI literacy)</li>
+        <li data-i18n="gov.timeline.2025_aug" data-i18n-html><strong>2 August 2025:</strong> Obligations for general-purpose AI models</li>
+        <li data-i18n="gov.timeline.2026" data-i18n-html><strong>2 August 2026:</strong> Core obligations for high-risk AI systems take effect</li>
+        <li data-i18n="gov.timeline.2027" data-i18n-html><strong>2 August 2027:</strong> Deferred deadlines for certain high-risk systems in regulated products</li>
+      </ul>
+
+      <h3 data-i18n="gov.requirements.heading">Key Regulatory Requirements</h3>
+
+      <h4 style="font-size: 16px; font-weight: 700; color: var(--sea); margin: 20px 0 8px;" data-i18n="gov.art9.title">Article 9 — Risk Management System</h4>
+      <p data-i18n="gov.art9.desc">A continuous risk management system across the entire lifecycle: identification, analysis, assessment, and mitigation of risks — both for intended use and for reasonably foreseeable misuse.</p>
+
+      <h4 style="font-size: 16px; font-weight: 700; color: var(--sea); margin: 20px 0 8px;" data-i18n="gov.art12.title">Article 12 — Logging</h4>
+      <p data-i18n="gov.art12.desc">Automatic recording of events during operation. Logs must ensure traceability: which model, which version, which input, which result — with a unique run ID and timestamp.</p>
+
+      <h4 style="font-size: 16px; font-weight: 700; color: var(--sea); margin: 20px 0 8px;" data-i18n="gov.art14.title">Article 14 — Human Oversight (Human-in-the-Loop)</h4>
+      <p data-i18n="gov.art14.desc">High-risk systems must be designed so that humans can intervene effectively. A HITL workflow is triggered at high model uncertainty, critical event codes, or manual flagging. Every human decision (approved, overridden, further review) is logged.</p>
+
+      <h4 style="font-size: 16px; font-weight: 700; color: var(--sea); margin: 20px 0 8px;" data-i18n="gov.art15.title">Article 15 — Accuracy, Robustness, Cybersecurity</h4>
+      <p data-i18n="gov.art15.desc">Systems must demonstrate an appropriate level of accuracy and robustness. Metrics must be declared. Resilience against errors, disruptions, and manipulation (e.g., prompt injection, adversarial attacks) is required.</p>
+
+      <h4 style="font-size: 16px; font-weight: 700; color: var(--sea); margin: 20px 0 8px;" data-i18n="gov.annex4.title">Annex IV — Technical Documentation</h4>
+      <p data-i18n="gov.annex4.desc">Comprehensive description of algorithms, training data, architecture, evaluation metrics, and change history. Model IDs, weight hashes, Git commit IDs, and container digests ensure reproducibility and integrity.</p>
+
+      <h3 data-i18n="gov.principles.heading">Operational Governance Principles</h3>
+      <ul>
+        <li data-i18n="gov.principles.local" data-i18n-html><strong>Local Control:</strong> AI usage within your own trust boundary and infrastructure</li>
+        <li data-i18n="gov.principles.visibility" data-i18n-html><strong>Runtime Visibility:</strong> Observability instead of black-box operation</li>
+        <li data-i18n="gov.principles.logging" data-i18n-html><strong>Logging &amp; Traceability:</strong> Complete, immutable event logs</li>
+        <li data-i18n="gov.principles.oversight" data-i18n-html><strong>Human Oversight:</strong> Supervised use instead of uncontrolled autonomy</li>
+        <li data-i18n="gov.principles.rbac" data-i18n-html><strong>Role-Based Access Control:</strong> Who is allowed to trigger and approve what?</li>
+        <li data-i18n="gov.principles.evidence" data-i18n-html><strong>Evidence Workflows:</strong> Structured path from pilot to auditable internal production</li>
+      </ul>
+
+      <h3 data-i18n="gov.frameworks.heading">Other Relevant Frameworks</h3>
+      <ul>
+        <li data-i18n="gov.frameworks.gdpr" data-i18n-html><strong>GDPR:</strong> Data protection principles, legal bases, data subject rights for personal data in AI systems</li>
+        <li data-i18n="gov.frameworks.nis2" data-i18n-html><strong>NIS2:</strong> Cybersecurity requirements for critical infrastructure and essential entities</li>
+        <li data-i18n="gov.frameworks.dora" data-i18n-html><strong>DORA:</strong> Digital operational resilience in the financial sector</li>
+      </ul>
+
+      <h3 data-i18n="gov.claims.heading">What to Say — and What Not to Say</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th data-i18n="gov.table.claims.th.allowed">Permissible Statement</th>
+            <th data-i18n="gov.table.claims.th.not_allowed">Impermissible Statement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="gov.table.claims.row1.allowed">Supports operationalization of logging, oversight, and evidence in production</td>
+            <td data-i18n="gov.table.claims.row1.not_allowed">Automatically makes every AI system AI Act compliant</td>
+          </tr>
+          <tr>
+            <td data-i18n="gov.table.claims.row2.allowed">Helps structure the operational path toward governed, auditable AI usage</td>
+            <td data-i18n="gov.table.claims.row2.not_allowed">Replaces the operator's legal, governance, and compliance responsibility</td>
+          </tr>
+          <tr>
+            <td data-i18n="gov.table.claims.row3.allowed">Supports AI Act readiness through technical control structures</td>
+            <td data-i18n="gov.table.claims.row3.not_allowed">Guarantees compliance without context-specific assessment</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="gov-disclaimer" data-i18n="gov.disclaimer" data-i18n-html>
+        <strong>Disclaimer:</strong> This page is for informational purposes only and does not constitute legal advice. Classifying a specific AI system into risk categories and fulfilling regulatory obligations require case-specific assessment by qualified professionals. Source for regulatory content: Regulation (EU) 2024/1689 (EU AI Act), <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202401689" target="_blank" rel="noopener">EUR-Lex</a>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand-name" data-i18n="footer.brand_name">Artificial Intelligence</div>
+        <div class="brand-sub" data-i18n="footer.brand_sub">Fundamentals &amp; Deep Dive</div>
+        <p data-i18n="footer.brand_desc">An informative guide to the mathematical, historical, and practical foundations of AI — from neurons and loss functions to modern language models.</p>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer.col_contents">Contents</h5>
+        <ul>
+          <li><a href="index.html#geschichte" data-i18n="footer.link_history">History</a></li>
+          <li><a href="index.html#funktionen" data-i18n="footer.link_functions">Functions &amp; Neurons</a></li>
+          <li><a href="index.html#loss" data-i18n="footer.link_loss">Loss Functions</a></li>
+          <li><a href="index.html#backprop" data-i18n="footer.link_backprop">Backpropagation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer.col_deep_dive">Deep Dive</h5>
+        <ul>
+          <li><a href="index.html#training" data-i18n="footer.link_training">Training</a></li>
+          <li><a href="index.html#architekturen" data-i18n="footer.link_architectures">Architectures</a></li>
+          <li><a href="index.html#evaluation" data-i18n="footer.link_evaluation">Evaluation</a></li>
+          <li><a href="index.html#moderne-ki" data-i18n="footer.link_modern_ai">Modern AI</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer.col_more">More</h5>
+        <ul>
+          <li><a href="governance.html" data-i18n="footer.link_governance">AI Governance</a></li>
+          <li><a href="index.html#inhalt" data-i18n="footer.link_toc">Table of Contents</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.copyright">© 2026 — Informative AI Guide</span>
+      <div style="display: flex; gap: 24px;">
+        <a href="governance.html" data-i18n="footer.bottom_governance">Governance</a>
+        <a href="index.html" data-i18n="footer.bottom_fundamentals">Fundamentals</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script>
+  function toggleNav() {
+    document.getElementById('mainNav').classList.toggle('open');
+  }
+
+  window.addEventListener('scroll', function () {
+    var nav = document.getElementById('mainNav');
+    if (window.scrollY > 60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }, { passive: true });
+
+  document.querySelectorAll('.nav-links a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.getElementById('mainNav').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
