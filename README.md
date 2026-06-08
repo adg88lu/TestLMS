@@ -1,37 +1,37 @@
-# Künstliche Intelligenz — Informativer Leitfaden
+# Artificial Intelligence — Educational Guide
 
 Static AI education website — English by default, German via **DE** button in the nav. Covers neural networks, loss functions, backpropagation, architectures, and AI governance.
 
-## Struktur
+## Structure
 
-| Datei | Inhalt |
-|-------|--------|
-| `index.html` | Hauptseite: Geschichte, Funktionen, Loss, Backpropagation, Training, Architekturen, Evaluation, moderne KI |
-| `governance.html` | KI-Governance, EU AI Act, menschliche Aufsicht |
-| `styles.css` | Gemeinsames Design (Playfair Display + DM Sans, Lake-Summer-Palette) |
+| File | Content |
+|------|---------|
+| `index.html` | Main page: history, functions, loss, backpropagation, training, architectures, evaluation, modern AI |
+| `governance.html` | AI governance, EU AI Act, human oversight |
+| `styles.css` | Shared design (Playfair Display + DM Sans) |
 | `i18n.js` | German translations (324 keys) |
 | `app.js` | Language toggle (EN default, DE button in nav) |
 
-## Lokal öffnen
+## Run locally
 
 ```bash
 python3 -m http.server 8765
 ```
 
-Dann [http://localhost:8765/](http://localhost:8765/)
+Then open [http://localhost:8765/](http://localhost:8765/)
 
 ## Deployment
 
-Projekt als **Static Site** hosten (z. B. Vercel, Netlify, GitHub Pages). Kein Build-Schritt erforderlich.
+Host as a **Static Site** (e.g. Vercel, Netlify, GitHub Pages). No build step required.
 
-- **Root-Verzeichnis:** `.`
-- **Build Command:** *(leer)*
-- **Output Directory:** `.`
+- **Root directory:** `.`
+- **Build command:** *(empty)*
+- **Output directory:** `.`
 
 ### GitHub Pages
 
-Repository-Einstellungen → Pages → Source: Deploy from branch → `main` / `/ (root)`.
+Repository Settings → Pages → Source: Deploy from branch → `main` / `/ (root)`.
 
 ### Vercel
 
-Neues Projekt importieren, Framework Preset: **Other**, kein Build Command.
+Import project, Framework Preset: **Other**, no build command.
